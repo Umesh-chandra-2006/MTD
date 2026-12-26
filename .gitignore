@@ -2,3 +2,8 @@ __pycache__/
 .venv/
 .env
 *.pyc
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.out

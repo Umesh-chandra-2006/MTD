@@ -55,6 +55,12 @@ jobs:
           for d in funnel-a funnel-b commander store lawyer operator-funnel tripwire central decoy; do echo "== $d"; kubectl -n mtd logs deploy/$d --tail=40 || true; done
           kubectl -n falco logs ds/falco --tail=30 || true
           kubectl -n mtd get events --sort-by=.lastTimestamp | tail -30
+      - name: Print the raw results
+        if: always()
+        run: |
+          f=results-${{ matrix.repeat }}.json
+          sha256sum $f
+          echo RESULT-BEGIN; gzip -9c $f | base64 -w 200; echo RESULT-END
       - uses: actions/upload-artifact@v4
         if: always()
         with:
