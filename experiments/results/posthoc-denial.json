@@ -1,0 +1,50 @@
+{
+ "note": "exploratory, tuning traffic, chosen after seeing test results",
+ "rows": [
+  {
+   "arm": "E2",
+   "denied_ttl": 120.0,
+   "T2": 60,
+   "T2_reached_goal": 16,
+   "innocents_diverted": 350,
+   "innocent_mean_stuck": 558.5,
+   "recovery": 0.0
+  },
+  {
+   "arm": "E5",
+   "denied_ttl": 120.0,
+   "T2": 60,
+   "T2_reached_goal": 16,
+   "innocents_diverted": 353,
+   "innocent_mean_stuck": 200.1,
+   "recovery": 0.6799
+  },
+  {
+   "arm": "E5",
+   "denied_ttl": 900.0,
+   "T2": 60,
+   "T2_reached_goal": 16,
+   "innocents_diverted": 353,
+   "innocent_mean_stuck": 290.0,
+   "recovery": 0.6771
+  },
+  {
+   "arm": "E6",
+   "denied_ttl": 120.0,
+   "T2": 60,
+   "T2_reached_goal": 17,
+   "innocents_diverted": 353,
+   "innocent_mean_stuck": 177.2,
+   "recovery": 0.6487
+  },
+  {
+   "arm": "E6",
+   "denied_ttl": 900.0,
+   "T2": 60,
+   "T2_reached_goal": 16,
+   "innocents_diverted": 352,
+   "innocent_mean_stuck": 290.6,
+   "recovery": 0.6477
+  }
+ ]
+}

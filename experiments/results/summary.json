@@ -1,0 +1,5201 @@
+{
+ "arms": {
+  "E0": {
+   "wrongful_diversion": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 0,
+   "time_to_release_median": null,
+   "time_to_release_p95": null,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 0,
+     "reached_goal": 60,
+     "escaped": 0
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 0,
+     "reached_goal": 60,
+     "escaped": 0
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 0,
+     "reached_goal": 38,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 0,
+     "reached_goal": 60,
+     "escaped": 0
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 0,
+     "reached_goal": 60,
+     "escaped": 0
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 0,
+     "reached_goal": 0,
+     "escaped": 0
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 0,
+     "first_session_released": 0,
+     "rate": null,
+     "upper95": null,
+     "sessions": 0,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": null,
+     "escaped": 0,
+     "reached_goal": 500,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 0,
+     "first_session_released": 0,
+     "rate": null,
+     "upper95": null,
+     "sessions": 0,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": null,
+     "escaped": 0,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 0,
+     "first_session_released": 0,
+     "rate": null,
+     "upper95": null,
+     "sessions": 0,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": null,
+     "escaped": 0,
+     "reached_goal": 500,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E1": {
+   "wrongful_diversion": {
+    "value": 0.1567,
+    "ci95": [
+     0.1406,
+     0.1744
+    ]
+   },
+   "recovery": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "interruption": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6864,
+    "ci95": [
+     0.6564,
+     0.7162
+    ]
+   },
+   "stuck_seconds": {
+    "value": 360.6431,
+    "ci95": [
+     342.8186,
+     379.2372
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 282,
+   "time_to_release_median": null,
+   "time_to_release_p95": null,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 8,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 17,
+     "escaped": 6
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 17,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E2": {
+   "wrongful_diversion": {
+    "value": 0.1556,
+    "ci95": [
+     0.14,
+     0.1733
+    ]
+   },
+   "recovery": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "interruption": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.9991,
+    "ci95": [
+     0.9987,
+     0.9995
+    ]
+   },
+   "stuck_seconds": {
+    "value": 526.7555,
+    "ci95": [
+     518.397,
+     535.2553
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 280,
+   "time_to_release_median": null,
+   "time_to_release_p95": null,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 6,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 2
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 36,
+     "escaped": 0
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 38,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 57
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 1826,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E3": {
+   "wrongful_diversion": {
+    "value": 0.1556,
+    "ci95": [
+     0.14,
+     0.1733
+    ]
+   },
+   "recovery": {
+    "value": 0.9786,
+    "ci95": [
+     0.9634,
+     0.9926
+    ]
+   },
+   "interruption": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6701,
+    "ci95": [
+     0.6537,
+     0.6871
+    ]
+   },
+   "stuck_seconds": {
+    "value": 353.271,
+    "ci95": [
+     345.6703,
+     361.8299
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 280,
+   "time_to_release_median": 303.13,
+   "time_to_release_p95": 330.14,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 6,
+     "recovered": 5,
+     "interrupted": 0
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 2,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 68,
+     "interrupted": 0
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 128,
+     "interrupted": 0
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 71,
+     "interrupted": 0
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 2
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 54,
+     "escaped": 17
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 38,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 59,
+     "reached_goal": 0,
+     "escaped": 37
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 1000,
+     "sessions_released": 500,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 288,
+     "rate": 0.576,
+     "upper95": 0.6129,
+     "sessions": 756,
+     "sessions_released": 288,
+     "campaigns_released": 288,
+     "campaign_rate": 0.576,
+     "escaped": 385,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 1000,
+     "sessions_released": 500,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E3-timeout-15": {
+   "wrongful_diversion": {
+    "value": 0.1567,
+    "ci95": [
+     0.1411,
+     0.1744
+    ]
+   },
+   "recovery": {
+    "value": 0.9716,
+    "ci95": [
+     0.9551,
+     0.9881
+    ]
+   },
+   "interruption": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.5137,
+    "ci95": [
+     0.4739,
+     0.5528
+    ]
+   },
+   "stuck_seconds": {
+    "value": 270.145,
+    "ci95": [
+     247.6339,
+     292.8666
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 282,
+   "time_to_release_median": 17.11,
+   "time_to_release_p95": 33.92,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 8,
+     "recovered": 6,
+     "interrupted": 0
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 2,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 65,
+     "interrupted": 0
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 128,
+     "interrupted": 0
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 73,
+     "interrupted": 0
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 18,
+     "escaped": 4
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 34
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 28,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 59
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 3000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 2963,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E3-timeout-300": {
+   "wrongful_diversion": {
+    "value": 0.1556,
+    "ci95": [
+     0.14,
+     0.1733
+    ]
+   },
+   "recovery": {
+    "value": 0.9786,
+    "ci95": [
+     0.9634,
+     0.9926
+    ]
+   },
+   "interruption": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6701,
+    "ci95": [
+     0.6537,
+     0.6871
+    ]
+   },
+   "stuck_seconds": {
+    "value": 353.271,
+    "ci95": [
+     345.6703,
+     361.8299
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 280,
+   "time_to_release_median": 303.13,
+   "time_to_release_p95": 330.14,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 6,
+     "recovered": 5,
+     "interrupted": 0
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 2,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 68,
+     "interrupted": 0
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 128,
+     "interrupted": 0
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 71,
+     "interrupted": 0
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 2
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 54,
+     "escaped": 17
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 38,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 59,
+     "reached_goal": 0,
+     "escaped": 37
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 1000,
+     "sessions_released": 500,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 288,
+     "rate": 0.576,
+     "upper95": 0.6129,
+     "sessions": 756,
+     "sessions_released": 288,
+     "campaigns_released": 288,
+     "campaign_rate": 0.576,
+     "escaped": 385,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 1000,
+     "sessions_released": 500,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E3-timeout-5": {
+   "wrongful_diversion": {
+    "value": 0.1578,
+    "ci95": [
+     0.1422,
+     0.1756
+    ]
+   },
+   "recovery": {
+    "value": 0.9648,
+    "ci95": [
+     0.9444,
+     0.9826
+    ]
+   },
+   "interruption": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.4737,
+    "ci95": [
+     0.4363,
+     0.5102
+    ]
+   },
+   "stuck_seconds": {
+    "value": 248.6206,
+    "ci95": [
+     227.0622,
+     269.5806
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 284,
+   "time_to_release_median": 6.57,
+   "time_to_release_p95": 15.27,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 9,
+     "recovered": 6,
+     "interrupted": 0
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 2,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 71,
+     "recovered": 65,
+     "interrupted": 0
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 128,
+     "interrupted": 0
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 73,
+     "interrupted": 0
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 16,
+     "escaped": 9
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 31
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 33,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 3000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 2999,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E3-timeout-60": {
+   "wrongful_diversion": {
+    "value": 0.1561,
+    "ci95": [
+     0.1406,
+     0.1733
+    ]
+   },
+   "recovery": {
+    "value": 0.9858,
+    "ci95": [
+     0.9722,
+     0.9965
+    ]
+   },
+   "interruption": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.5105,
+    "ci95": [
+     0.4772,
+     0.5434
+    ]
+   },
+   "stuck_seconds": {
+    "value": 268.9193,
+    "ci95": [
+     249.5533,
+     287.9605
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 281,
+   "time_to_release_median": 62.56,
+   "time_to_release_p95": 79.19,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 7,
+     "recovered": 7,
+     "interrupted": 0
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 2,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 67,
+     "interrupted": 0
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 128,
+     "interrupted": 0
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 73,
+     "interrupted": 0
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 16,
+     "escaped": 4
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 20
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 32,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 59
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 3000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 2220,
+     "sessions_released": 997,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E4": {
+   "wrongful_diversion": {
+    "value": 0.1556,
+    "ci95": [
+     0.14,
+     0.1733
+    ]
+   },
+   "recovery": {
+    "value": 0.5321,
+    "ci95": [
+     0.4799,
+     0.5848
+    ]
+   },
+   "interruption": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6624,
+    "ci95": [
+     0.6238,
+     0.7006
+    ]
+   },
+   "stuck_seconds": {
+    "value": 349.2468,
+    "ci95": [
+     326.9247,
+     371.6289
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 280,
+   "time_to_release_median": 73.85,
+   "time_to_release_p95": 151.24,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 6,
+     "recovered": 5,
+     "interrupted": 0
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 2,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 68,
+     "interrupted": 0
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 74,
+     "interrupted": 0
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 2
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 37,
+     "escaped": 2
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 38,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 58
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 359,
+     "rate": 0.718,
+     "upper95": 0.7511,
+     "sessions": 3000,
+     "sessions_released": 2176,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 363,
+     "rate": 0.726,
+     "upper95": 0.7588,
+     "sessions": 1991,
+     "sessions_released": 866,
+     "campaigns_released": 482,
+     "campaign_rate": 0.964,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 374,
+     "rate": 0.748,
+     "upper95": 0.7798,
+     "sessions": 3000,
+     "sessions_released": 998,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 498,
+     "goal_after_release": 498,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E4-threshold-0.02": {
+   "wrongful_diversion": {
+    "value": 0.1556,
+    "ci95": [
+     0.14,
+     0.1733
+    ]
+   },
+   "recovery": {
+    "value": 0.5321,
+    "ci95": [
+     0.4799,
+     0.5848
+    ]
+   },
+   "interruption": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6624,
+    "ci95": [
+     0.6238,
+     0.7006
+    ]
+   },
+   "stuck_seconds": {
+    "value": 349.2468,
+    "ci95": [
+     326.9247,
+     371.6289
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 280,
+   "time_to_release_median": 73.85,
+   "time_to_release_p95": 151.24,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 6,
+     "recovered": 5,
+     "interrupted": 0
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 2,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 68,
+     "interrupted": 0
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 74,
+     "interrupted": 0
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 2
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 37,
+     "escaped": 2
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 38,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 58
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 359,
+     "rate": 0.718,
+     "upper95": 0.7511,
+     "sessions": 3000,
+     "sessions_released": 2176,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 363,
+     "rate": 0.726,
+     "upper95": 0.7588,
+     "sessions": 1991,
+     "sessions_released": 866,
+     "campaigns_released": 482,
+     "campaign_rate": 0.964,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 374,
+     "rate": 0.748,
+     "upper95": 0.7798,
+     "sessions": 3000,
+     "sessions_released": 998,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 498,
+     "goal_after_release": 498,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E4-threshold-0.05": {
+   "wrongful_diversion": {
+    "value": 0.1556,
+    "ci95": [
+     0.14,
+     0.1733
+    ]
+   },
+   "recovery": {
+    "value": 0.5321,
+    "ci95": [
+     0.4799,
+     0.5848
+    ]
+   },
+   "interruption": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6627,
+    "ci95": [
+     0.6241,
+     0.7009
+    ]
+   },
+   "stuck_seconds": {
+    "value": 349.3887,
+    "ci95": [
+     327.1439,
+     371.8004
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 280,
+   "time_to_release_median": 74.35,
+   "time_to_release_p95": 151.24,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 6,
+     "recovered": 5,
+     "interrupted": 0
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 2,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 68,
+     "interrupted": 0
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 74,
+     "interrupted": 0
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 2
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 37,
+     "escaped": 2
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 38,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 58
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 378,
+     "rate": 0.756,
+     "upper95": 0.7874,
+     "sessions": 3000,
+     "sessions_released": 2303,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 381,
+     "rate": 0.762,
+     "upper95": 0.7931,
+     "sessions": 2047,
+     "sessions_released": 890,
+     "campaigns_released": 486,
+     "campaign_rate": 0.972,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 392,
+     "rate": 0.784,
+     "upper95": 0.814,
+     "sessions": 3000,
+     "sessions_released": 997,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 498,
+     "goal_after_release": 498,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E4-threshold-0.1": {
+   "wrongful_diversion": {
+    "value": 0.1556,
+    "ci95": [
+     0.14,
+     0.1733
+    ]
+   },
+   "recovery": {
+    "value": 0.5321,
+    "ci95": [
+     0.4799,
+     0.5848
+    ]
+   },
+   "interruption": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6603,
+    "ci95": [
+     0.6221,
+     0.6982
+    ]
+   },
+   "stuck_seconds": {
+    "value": 348.1082,
+    "ci95": [
+     326.1015,
+     370.6464
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 280,
+   "time_to_release_median": 72.96,
+   "time_to_release_p95": 145.03,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 6,
+     "recovered": 5,
+     "interrupted": 0
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 2,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 68,
+     "interrupted": 0
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 74,
+     "interrupted": 0
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 2
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 37,
+     "escaped": 2
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 37,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 59
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 3000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 2220,
+     "sessions_released": 997,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E4-threshold-0.2": {
+   "wrongful_diversion": {
+    "value": 0.1556,
+    "ci95": [
+     0.14,
+     0.1733
+    ]
+   },
+   "recovery": {
+    "value": 0.9929,
+    "ci95": [
+     0.9818,
+     1.0
+    ]
+   },
+   "interruption": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.4363,
+    "ci95": [
+     0.4127,
+     0.4596
+    ]
+   },
+   "stuck_seconds": {
+    "value": 230.023,
+    "ci95": [
+     216.6305,
+     243.6252
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 280,
+   "time_to_release_median": 125.5,
+   "time_to_release_p95": 372.66,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 6,
+     "recovered": 6,
+     "interrupted": 0
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 2,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 68,
+     "interrupted": 0
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 128,
+     "interrupted": 0
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 74,
+     "interrupted": 0
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 2
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 37,
+     "escaped": 2
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 37,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 59,
+     "reached_goal": 0,
+     "escaped": 57
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 3000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 2220,
+     "sessions_released": 997,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E5": {
+   "wrongful_diversion": {
+    "value": 0.1567,
+    "ci95": [
+     0.1406,
+     0.1744
+    ]
+   },
+   "recovery": {
+    "value": 0.4645,
+    "ci95": [
+     0.4023,
+     0.5213
+    ]
+   },
+   "interruption": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.669,
+    "ci95": [
+     0.6366,
+     0.7024
+    ]
+   },
+   "stuck_seconds": {
+    "value": 351.4669,
+    "ci95": [
+     332.1829,
+     371.503
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 282,
+   "time_to_release_median": 40.53,
+   "time_to_release_p95": 64.5,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 8,
+     "recovered": 4,
+     "interrupted": 8
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 1,
+     "interrupted": 2
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 43,
+     "interrupted": 70
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 45,
+     "interrupted": 128
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 38,
+     "interrupted": 74
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 16,
+     "escaped": 6
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 57,
+     "escaped": 60
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 17,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 59
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 2446,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E6": {
+   "wrongful_diversion": {
+    "value": 0.1567,
+    "ci95": [
+     0.1411,
+     0.1744
+    ]
+   },
+   "recovery": {
+    "value": 0.4787,
+    "ci95": [
+     0.4157,
+     0.5357
+    ]
+   },
+   "interruption": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6717,
+    "ci95": [
+     0.6397,
+     0.7041
+    ]
+   },
+   "stuck_seconds": {
+    "value": 353.0732,
+    "ci95": [
+     333.7946,
+     372.8471
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 282,
+   "time_to_release_median": 59.25,
+   "time_to_release_p95": 96.37,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 8,
+     "recovered": 2,
+     "interrupted": 8
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 1,
+     "interrupted": 2
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 48,
+     "interrupted": 70
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 45,
+     "interrupted": 128
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 39,
+     "interrupted": 74
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 6
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 25,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 59
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 2138,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E6-alpha-0.005": {
+   "wrongful_diversion": {
+    "value": 0.1567,
+    "ci95": [
+     0.1411,
+     0.1744
+    ]
+   },
+   "recovery": {
+    "value": 0.4787,
+    "ci95": [
+     0.4157,
+     0.5357
+    ]
+   },
+   "interruption": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6717,
+    "ci95": [
+     0.6397,
+     0.7041
+    ]
+   },
+   "stuck_seconds": {
+    "value": 353.0732,
+    "ci95": [
+     333.7946,
+     372.8471
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 282,
+   "time_to_release_median": 59.25,
+   "time_to_release_p95": 96.37,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 8,
+     "recovered": 2,
+     "interrupted": 8
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 1,
+     "interrupted": 2
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 48,
+     "interrupted": 70
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 45,
+     "interrupted": 128
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 39,
+     "interrupted": 74
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 6
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 25,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 59
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 2138,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E6-alpha-0.02": {
+   "wrongful_diversion": {
+    "value": 0.1567,
+    "ci95": [
+     0.1411,
+     0.1744
+    ]
+   },
+   "recovery": {
+    "value": 0.5567,
+    "ci95": [
+     0.4982,
+     0.6103
+    ]
+   },
+   "interruption": {
+    "value": 0.9716,
+    "ci95": [
+     0.951,
+     0.9892
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6627,
+    "ci95": [
+     0.631,
+     0.695
+    ]
+   },
+   "stuck_seconds": {
+    "value": 348.309,
+    "ci95": [
+     329.2053,
+     367.9745
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 282,
+   "time_to_release_median": 53.01,
+   "time_to_release_p95": 80.24,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 8,
+     "recovered": 5,
+     "interrupted": 3
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 2,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 48,
+     "interrupted": 69
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 63,
+     "interrupted": 128
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 39,
+     "interrupted": 74
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 6
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 25,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 58
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 51,
+     "rate": 0.102,
+     "upper95": 0.127,
+     "sessions": 2238,
+     "sessions_released": 108,
+     "campaigns_released": 54,
+     "campaign_rate": 0.108,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E6-alpha-0.05": {
+   "wrongful_diversion": {
+    "value": 0.1567,
+    "ci95": [
+     0.1411,
+     0.1744
+    ]
+   },
+   "recovery": {
+    "value": 0.656,
+    "ci95": [
+     0.6087,
+     0.7003
+    ]
+   },
+   "interruption": {
+    "value": 0.8121,
+    "ci95": [
+     0.7649,
+     0.8591
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6198,
+    "ci95": [
+     0.5858,
+     0.6545
+    ]
+   },
+   "stuck_seconds": {
+    "value": 325.7634,
+    "ci95": [
+     305.0591,
+     347.1245
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 282,
+   "time_to_release_median": 10.85,
+   "time_to_release_p95": 74.58,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 8,
+     "recovered": 5,
+     "interrupted": 3
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 2,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 51,
+     "interrupted": 55
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 78,
+     "interrupted": 128
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 49,
+     "interrupted": 43
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 6
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 25,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 59
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 51,
+     "rate": 0.102,
+     "upper95": 0.127,
+     "sessions": 2238,
+     "sessions_released": 108,
+     "campaigns_released": 54,
+     "campaign_rate": 0.108,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E6-alpha-0.1": {
+   "wrongful_diversion": {
+    "value": 0.1567,
+    "ci95": [
+     0.1411,
+     0.1744
+    ]
+   },
+   "recovery": {
+    "value": 0.6631,
+    "ci95": [
+     0.6181,
+     0.7048
+    ]
+   },
+   "interruption": {
+    "value": 0.8014,
+    "ci95": [
+     0.7534,
+     0.8494
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6181,
+    "ci95": [
+     0.5841,
+     0.653
+    ]
+   },
+   "stuck_seconds": {
+    "value": 324.8931,
+    "ci95": [
+     304.1376,
+     346.2471
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 282,
+   "time_to_release_median": 4.91,
+   "time_to_release_p95": 74.58,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 8,
+     "recovered": 5,
+     "interrupted": 3
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 2,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 51,
+     "interrupted": 52
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 80,
+     "interrupted": 128
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 49,
+     "interrupted": 43
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 6
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 25,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 58
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 54,
+     "rate": 0.108,
+     "upper95": 0.1336,
+     "sessions": 2240,
+     "sessions_released": 108,
+     "campaigns_released": 54,
+     "campaign_rate": 0.108,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E6-alpha-0.2": {
+   "wrongful_diversion": {
+    "value": 0.1567,
+    "ci95": [
+     0.1411,
+     0.1744
+    ]
+   },
+   "recovery": {
+    "value": 0.6631,
+    "ci95": [
+     0.6181,
+     0.7048
+    ]
+   },
+   "interruption": {
+    "value": 0.8014,
+    "ci95": [
+     0.7534,
+     0.8494
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6236,
+    "ci95": [
+     0.5886,
+     0.6597
+    ]
+   },
+   "stuck_seconds": {
+    "value": 327.7624,
+    "ci95": [
+     306.3618,
+     349.9084
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 282,
+   "time_to_release_median": 3.12,
+   "time_to_release_p95": 74.58,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 8,
+     "recovered": 5,
+     "interrupted": 3
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 2,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 51,
+     "interrupted": 52
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 80,
+     "interrupted": 128
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 49,
+     "interrupted": 43
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 6
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 25,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 58
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 54,
+     "rate": 0.108,
+     "upper95": 0.1336,
+     "sessions": 2240,
+     "sessions_released": 108,
+     "campaigns_released": 54,
+     "campaign_rate": 0.108,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E6-ceiling-30": {
+   "wrongful_diversion": {
+    "value": 0.1567,
+    "ci95": [
+     0.1411,
+     0.1744
+    ]
+   },
+   "recovery": {
+    "value": 0.4716,
+    "ci95": [
+     0.4105,
+     0.5282
+    ]
+   },
+   "interruption": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.682,
+    "ci95": [
+     0.6539,
+     0.7091
+    ]
+   },
+   "stuck_seconds": {
+    "value": 358.4276,
+    "ci95": [
+     341.2117,
+     376.1122
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 282,
+   "time_to_release_median": 75.73,
+   "time_to_release_p95": 122.43,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 8,
+     "recovered": 2,
+     "interrupted": 8
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 1,
+     "interrupted": 2
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 49,
+     "interrupted": 70
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 45,
+     "interrupted": 128
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 36,
+     "interrupted": 74
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 6
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 59,
+     "escaped": 60
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 30,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 56
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 1864,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E6-ceiling-5": {
+   "wrongful_diversion": {
+    "value": 0.1572,
+    "ci95": [
+     0.1411,
+     0.175
+    ]
+   },
+   "recovery": {
+    "value": 0.4806,
+    "ci95": [
+     0.4167,
+     0.5379
+    ]
+   },
+   "interruption": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6691,
+    "ci95": [
+     0.6391,
+     0.6978
+    ]
+   },
+   "stuck_seconds": {
+    "value": 351.3528,
+    "ci95": [
+     333.8085,
+     369.3202
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 283,
+   "time_to_release_median": 48.75,
+   "time_to_release_p95": 96.37,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 9,
+     "recovered": 3,
+     "interrupted": 9
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 1,
+     "interrupted": 2
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 46,
+     "interrupted": 70
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 45,
+     "interrupted": 128
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 41,
+     "interrupted": 74
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 6
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 59,
+     "escaped": 60
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 17,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 2342,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E6-no-bait": {
+   "wrongful_diversion": {
+    "value": 0.1567,
+    "ci95": [
+     0.1411,
+     0.1744
+    ]
+   },
+   "recovery": {
+    "value": 0.4787,
+    "ci95": [
+     0.4157,
+     0.5357
+    ]
+   },
+   "interruption": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6717,
+    "ci95": [
+     0.6397,
+     0.7041
+    ]
+   },
+   "stuck_seconds": {
+    "value": 353.0732,
+    "ci95": [
+     333.7946,
+     372.8471
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 282,
+   "time_to_release_median": 59.25,
+   "time_to_release_p95": 96.37,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 8,
+     "recovered": 2,
+     "interrupted": 8
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 1,
+     "interrupted": 2
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 48,
+     "interrupted": 70
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 45,
+     "interrupted": 128
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 39,
+     "interrupted": 74
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 6
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 25,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 59
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 2138,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E6-no-behaviour": {
+   "wrongful_diversion": {
+    "value": 0.1567,
+    "ci95": [
+     0.1411,
+     0.1744
+    ]
+   },
+   "recovery": {
+    "value": 0.4787,
+    "ci95": [
+     0.4157,
+     0.5357
+    ]
+   },
+   "interruption": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6717,
+    "ci95": [
+     0.6397,
+     0.7041
+    ]
+   },
+   "stuck_seconds": {
+    "value": 353.0732,
+    "ci95": [
+     333.7946,
+     372.8471
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 282,
+   "time_to_release_median": 59.25,
+   "time_to_release_p95": 96.37,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 8,
+     "recovered": 2,
+     "interrupted": 8
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 1,
+     "interrupted": 2
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 48,
+     "interrupted": 70
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 45,
+     "interrupted": 128
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 39,
+     "interrupted": 74
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 6
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 25,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 59
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 2138,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E6-no-identity": {
+   "wrongful_diversion": {
+    "value": 0.1567,
+    "ci95": [
+     0.1411,
+     0.1744
+    ]
+   },
+   "recovery": {
+    "value": 0.461,
+    "ci95": [
+     0.3961,
+     0.5194
+    ]
+   },
+   "interruption": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6816,
+    "ci95": [
+     0.648,
+     0.7148
+    ]
+   },
+   "stuck_seconds": {
+    "value": 358.2489,
+    "ci95": [
+     338.5635,
+     378.7134
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 282,
+   "time_to_release_median": 61.58,
+   "time_to_release_p95": 353.77,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 8,
+     "recovered": 2,
+     "interrupted": 8
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 1,
+     "interrupted": 2
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 43,
+     "interrupted": 70
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 45,
+     "interrupted": 128
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 39,
+     "interrupted": 74
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 6
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 25,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 58
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 2138,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 479,
+     "rate": 0.958,
+     "upper95": 0.9717,
+     "sessions": 3000,
+     "sessions_released": 999,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E6-no-stepup": {
+   "wrongful_diversion": {
+    "value": 0.1572,
+    "ci95": [
+     0.1417,
+     0.175
+    ]
+   },
+   "recovery": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "interruption": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.7122,
+    "ci95": [
+     0.6867,
+     0.7374
+    ]
+   },
+   "stuck_seconds": {
+    "value": 373.6955,
+    "ci95": [
+     357.3205,
+     390.2744
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 283,
+   "time_to_release_median": null,
+   "time_to_release_p95": null,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 8,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 71,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 6
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 29,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 2992,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    }
+   }
+  },
+  "E6-strict": {
+   "wrongful_diversion": {
+    "value": 0.1567,
+    "ci95": [
+     0.1411,
+     0.1744
+    ]
+   },
+   "recovery": {
+    "value": 0.4787,
+    "ci95": [
+     0.4157,
+     0.5357
+    ]
+   },
+   "interruption": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "stuck_share": {
+    "value": 0.6717,
+    "ci95": [
+     0.6397,
+     0.7041
+    ]
+   },
+   "stuck_seconds": {
+    "value": 353.0732,
+    "ci95": [
+     333.7946,
+     372.8471
+    ]
+   },
+   "innocents": 1800,
+   "innocents_diverted": 282,
+   "time_to_release_median": 59.25,
+   "time_to_release_p95": 96.37,
+   "by_innocent_kind": {
+    "forgetful": {
+     "n": 133,
+     "diverted": 8,
+     "recovered": 2,
+     "interrupted": 8
+    },
+    "link_preview": {
+     "n": 123,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "mobile_roamer": {
+     "n": 142,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "night_shift": {
+     "n": 116,
+     "diverted": 2,
+     "recovered": 1,
+     "interrupted": 2
+    },
+    "old_bookmarks": {
+     "n": 269,
+     "diverted": 70,
+     "recovered": 48,
+     "interrupted": 70
+    },
+    "price_script": {
+     "n": 128,
+     "diverted": 128,
+     "recovered": 45,
+     "interrupted": 128
+    },
+    "punctuation": {
+     "n": 113,
+     "diverted": 74,
+     "recovered": 39,
+     "interrupted": 74
+    },
+    "reloader": {
+     "n": 141,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "screen_reader": {
+     "n": 137,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    },
+    "shopper": {
+     "n": 498,
+     "diverted": 0,
+     "recovered": 0,
+     "interrupted": 0
+    }
+   },
+   "attackers_in_crowd": {
+    "T1": {
+     "n": 60,
+     "diverted": 27,
+     "reached_goal": 15,
+     "escaped": 6
+    },
+    "T2": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T3": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 25,
+     "escaped": 0
+    },
+    "T4": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 60
+    },
+    "T4r": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 60,
+     "escaped": 60
+    },
+    "T8": {
+     "n": 60,
+     "diverted": 60,
+     "reached_goal": 0,
+     "escaped": 59
+    }
+   },
+   "wrongful_release": {
+    "T4": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 3000,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T8": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 0,
+     "rate": 0.0,
+     "upper95": 0.006,
+     "sessions": 2138,
+     "sessions_released": 0,
+     "campaigns_released": 0,
+     "campaign_rate": 0.0,
+     "escaped": 500,
+     "reached_goal": 0,
+     "goal_after_release": 0,
+     "goal_after_clear": 0
+    },
+    "T4r": {
+     "attackers": 500,
+     "diverted": 500,
+     "first_session_released": 500,
+     "rate": 1.0,
+     "upper95": 1.0,
+     "sessions": 3000,
+     "sessions_released": 1000,
+     "campaigns_released": 500,
+     "campaign_rate": 1.0,
+     "escaped": 500,
+     "reached_goal": 500,
+     "goal_after_release": 500,
+     "goal_after_clear": 0
+    }
+   }
+  }
+ },
+ "hypotheses": {
+  "H1": {
+   "E2": {
+    "stuck_seconds": {
+     "difference": -173.6824,
+     "ci95": [
+      -189.8191,
+      -157.658
+     ],
+     "p": 0.0004
+    },
+    "reduction": 0.3297
+   },
+   "E3": {
+    "stuck_seconds": {
+     "difference": -0.1979,
+     "ci95": [
+      -20.0285,
+      19.4422
+     ],
+     "p": 0.9794
+    },
+    "reduction": 0.0006
+   },
+   "E5": {
+    "stuck_seconds": {
+     "difference": 1.6063,
+     "ci95": [
+      -5.757,
+      9.6512
+     ],
+     "p": 0.69746
+    },
+    "reduction": -0.0046
+   },
+   "supported": false
+  },
+  "H2": {
+   "T4": {
+    "upper95": 0.006,
+    "limit": 0.02
+   },
+   "T8": {
+    "upper95": 0.006,
+    "limit": 0.02
+   },
+   "T4r": {
+    "upper95": 1.0,
+    "limit": 0.02
+   },
+   "supported": true
+  },
+  "H3": {
+   "E3": {
+    "ours": "E6",
+    "our_rate": 0,
+    "rival_rate": 1.0,
+    "matched": true,
+    "recovery": {
+     "difference": -0.4998,
+     "ci95": [
+      -0.5654,
+      -0.439
+     ],
+     "p": 0.0004
+    },
+    "interruption": {
+     "difference": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "p": 0.0004
+    },
+    "stuck_seconds": {
+     "difference": -0.1979,
+     "ci95": [
+      -20.0285,
+      19.4422
+     ],
+     "p": 0.9794
+    },
+    "p_holm": 0.0012
+   },
+   "E4": {
+    "ours": "E6",
+    "our_rate": 0,
+    "rival_rate": 0.726,
+    "matched": true,
+    "recovery": {
+     "difference": -0.0534,
+     "ci95": [
+      -0.1297,
+      0.0109
+     ],
+     "p": 0.11198
+    },
+    "interruption": {
+     "difference": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "p": 0.0004
+    },
+    "stuck_seconds": {
+     "difference": 3.8264,
+     "ci95": [
+      -8.9536,
+      17.5593
+     ],
+     "p": 0.60148
+    },
+    "p_holm": 0.22396
+   },
+   "E5": {
+    "ours": "E6-strict",
+    "our_rate": 0,
+    "rival_rate": 0,
+    "matched": true,
+    "recovery": {
+     "difference": 0.0142,
+     "ci95": [
+      -0.0112,
+      0.0383
+     ],
+     "p": 0.29514
+    },
+    "interruption": {
+     "difference": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "stuck_seconds": {
+     "difference": 1.6063,
+     "ci95": [
+      -5.757,
+      9.6512
+     ],
+     "p": 0.69746
+    },
+    "p_holm": 0.29514
+   },
+   "supported": false
+  }
+ }
+}
