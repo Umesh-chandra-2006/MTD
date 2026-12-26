@@ -1,0 +1,53 @@
+# ============================================================
+# MTD Phase 2 — Falco Custom Rules
+# Deploy alongside Falco via ConfigMap.
+# Detects any network activity inside the sandbox and fires LOCK.
+# ============================================================
+
+- rule: MTD Sandbox Tripwire
+  desc: >
+    Any network activity inside the sandbox pod is a confirmed hostile event.
+    The sandbox is deny-all. No legitimate session should ever reach it.
+    First byte = confession. Fire LOCK immediately.
+  condition: >
+    (evt.type in (connect, accept, sendto, recvfrom, sendmsg, recvmsg))
+    and container.label.role = "sandbox"
+  output: >
+    MTD_LOCK_FIRED pod=%container.name
+    src=%fd.cip dst=%fd.sip
+    proto=%fd.l4proto
+    time=%evt.time
+    session=%container.id
+  priority: CRITICAL
+  tags: [mtd, sandbox, tripwire, lock]
+
+- rule: MTD Sandbox Process Spawned
+  desc: >
+    A process was spawned inside the sandbox. This should never happen
+    under normal conditions and may indicate an attempted escape.
+  condition: >
+    spawned_process
+    and container.label.role = "sandbox"
+    and proc.name != "sh"
+  output: >
+    MTD_SANDBOX_PROCESS_SPAWNED pod=%container.name
+    proc=%proc.name parent=%proc.pname
+    cmdline=%proc.cmdline
+    time=%evt.time
+  priority: CRITICAL
+  tags: [mtd, sandbox, process]
+
+- rule: MTD Sandbox File Write Attempt
+  desc: >
+    Any write attempt to the sandbox filesystem.
+    The sandbox runs with readOnlyRootFilesystem but this catches
+    any bypass attempt at the syscall level.
+  condition: >
+    open_write
+    and container.label.role = "sandbox"
+  output: >
+    MTD_SANDBOX_WRITE_ATTEMPT pod=%container.name
+    file=%fd.name proc=%proc.name
+    time=%evt.time
+  priority: CRITICAL
+  tags: [mtd, sandbox, filesystem]
