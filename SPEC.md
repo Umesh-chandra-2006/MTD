@@ -1,6 +1,6 @@
 # MTD self-healing defence: build spec
 
-Status: DRAFT v1, 26 Dec 2026. Not approved. Nothing is built from this until Umesh approves section 13.
+Status: v2, 26 Dec 2026. Approved by Umesh with changes P1 to P15 from `docs/G0-report.md` and the defaults in section 13.
 
 Order of authority when documents disagree: this file, then `docs/literature-review.docx`, then `docs/MTD_System_Documentation_v4.docx`, then `legacy/mtd-poc`.
 
@@ -8,11 +8,15 @@ Order of authority when documents disagree: this file, then `docs/literature-rev
 
 **Research question.** When a legitimate user is wrongly diverted to a decoy, can a bail evaluator (the "lawyer") return them to production quickly, without releasing attackers?
 
-**Claim we want to test, not assume.** A lawyer that gathers *new* evidence while the session is in the decoy beats simpler ways of recovering from a wrong diversion.
+**Origin.** Isolating a suspicious user, watching them, and merging their work back if they are innocent is due to Jajodia, Liu and McCollum (ACSAC 1998) and Liu, Jajodia and McCollum (Journal of Computer Security, 2000). We do not claim that mechanism. Their work takes the finding of innocence as an input. We study that finding.
+
+**What we test, not assume.** For web sessions diverted to a decoy, we define a release rule that uses evidence gathered after diversion. We measure how many innocent users it recovers, how fast, and how many attackers it wrongly releases, including attackers who know the rule and try to be released. We compare it with never releasing, releasing after a timeout, a second threshold, and a step-up check alone.
+
+Never write "first". The novelty wording stays provisional until Liu, Wang and Li (JNCA 29(4), 2006) has been read.
 
 Everything else in the system (moving targets, decoys, rotation, commander) is known engineering that makes the test realistic. Describe it that way in the paper.
 
-**Why this gap.** arXiv 2611.07611 keeps misjudged clients in its shadow copy, says operators should have a way to release them, and does not describe or test one. Our October review found no direct match for the lawyer either. "Not found" is not "does not exist", so gate G0 in section 12 checks again.
+**Why this gap.** arXiv 2611.07611 keeps misjudged clients in its shadow copy, says operators should have a way to release them, and does not describe or test one. The database isolation papers describe release but we found no measurement of the release decision. "Not found" is not "does not exist". Search limits are in `docs/G0-report.md`.
 
 ## 2. What the June PoC really does
 
@@ -20,17 +24,20 @@ Checked by running the code on 26 Dec 2026. Treat `legacy/mtd-poc` as a sketch, 
 
 | # | Finding | Evidence | Consequence |
 |---|---|---|---|
-| A1 | Detection is not real. The clone picks its signals from an `X-MTD-Profile` header sent by the client. | 50 rapid requests to bad paths with no header: 0 diverted. | Write real signal collection. |
+| A1 | Detection is not real. The clone picks its signals from an `X-MTD-Profile` header sent by the client. | 50 rapid requests to bad paths with no header: 0 diverted. Every client without the header gets the same fixed score, 0.075. | Write real signal collection. |
 | A2 | The clone never calls the lawyer. Only `demo.py` does, with typed-in values. | After a real diversion, `/verdict/<id>` returns `not_found`. | Wire the diversion event to the lawyer. |
 | A3 | The clone's payload leaves out `prior_legitimate_sessions`, so the lawyer would read 0. | With history 0, all 179,499 diverted random cases were denied. | Fix the event schema. |
-| A4 | The lawyer can barely approve anyone. Without a hard signal, the five soft signals only reach the 0.50 threshold when all are at maximum. | With 50 prior sessions, 9,623 of 179,499 (5.4%) random diverted cases were approved. Uniform random inputs, not realistic traffic. | Replace the rules (section 7). |
+| A4 | The lawyer can barely approve anyone. Without a hard signal, the five soft signals only reach the 0.50 threshold when all are at maximum. | With 50 prior sessions, 9,623 of 179,499 (5.4%) random diverted cases were approved. About 4.2% with 5 to 9 prior sessions. Almost every approval contains a weak hard signal. Uniform random inputs, not realistic traffic. | Replace the rules (section 7). |
 | A5 | The "borderline" user the lawyer was meant for scores 0.255 and is never diverted. | Ran `build_borderline_signals`. | Recalibrate on tuning data. |
 | A6 | Release does not exist. The commander posts to `/release`, which the funnel does not have. | Returns 404. | Build it. |
 | A7 | The passive funnel discards the state it receives, and there is no promotion code. | `/sync` returns 200, then `/sessions` is empty. | Build real failover. |
-| A8 | A diverted attacker gets an error. The sandbox has no listener or Service. | Attacker request returns 503; normal request returns 200. | Diversion is obvious. Needs a responding decoy. |
-| A9 | Operator, Central and the firewall image are referenced but missing. Only the clone has a Dockerfile. | File listing. | The system cannot be deployed as it is. |
+| A8 | A diverted attacker gets an error. The sandbox has no listener or Service. | Attacker request returns 503; normal request returns 200. Tested without a cluster; the manifests agree. | Diversion is obvious. Needs a responding decoy. |
+| A9 | Operator, Central and the firewall image are referenced but missing. Only the clone has a Dockerfile, though the README names others. | File listing. | The system cannot be deployed as it is. |
 | A10 | `demo.py` prints "Claims validated" whatever happens. Steps 7 to 9 are mostly fixed text. | Read the source. | **Never use its output as a result or a figure.** |
-| A11 | Every diversion triggers a SPIN, and the wave cap is not checked before spinning. | Read `commander.py`. | An attacker could exhaust resources. Enforce the cap first. |
+| A11 | Every diversion triggers a SPIN, and the wave cap is not checked before spinning. | Ran it: 10 diversions caused 10 SPIN commands with the cap at 3. | An attacker could exhaust resources. Enforce the cap first. |
+| A12 | Anyone who can reach the lawyer can write their own verdict. | Invented numbers posted to `/divert` returned APPROVED. | Authenticate internal calls. |
+| A13 | Any client can read every session's score. | `/_mtd/sessions` on the public port returned 200. | No debug pages on public ports. |
+| A14 | Anyone who can reach the funnel's control port can redirect all traffic. | Unauthenticated POST to `/backend` returned 200. | Authenticate control calls. |
 
 ## 3. Threat model
 
@@ -43,10 +50,11 @@ Checked by running the code on 26 Dec 2026. Treat `legacy/mtd-poc` as a sketch, 
 | T1 | Scanner | Fast port and path scanning |
 | T2 | Exploiter | Injection attempts, known-bad payloads |
 | T3 | Credential tester | Slow login guessing |
-| T4 | Bail seeker | Knows the lawyer exists. Acts normal once diverted, to be released |
+| T4 | Bail seeker | Knows the lawyer and its full rule. Acts normal once diverted, to be released, and tries repeatedly |
 | T5 | Flooder | Triggers many diversions to exhaust the lawyer or decoys |
 | T6 | Neighbour | Shares an IP address with innocent users |
-| T7 | Framer | Tries to get an innocent user diverted |
+| T7 | Framer | Tries to get an innocent user diverted or locked |
+| T8 | Account thief | Has a valid password, sometimes a stolen device session, never the second factor |
 
 **Assumed:** attackers know the design but not keys, current placement or live thresholds.
 
@@ -66,7 +74,7 @@ v4 never said what a breach is. These events, and nothing else, count:
 | B4 | Unexpected process, shell, file write or outbound connection in a workload pod | Falco | Isolate the pod, rotate the app |
 | B5 | A component misses its heartbeat | Operator | Fail over, investigate |
 
-B1 is suspicion. B2 to B4 are treated as confirmed. Only B1 sessions can get bail. Report how often B2 to B4 fire on innocent traffic; do not assume zero.
+B1 is suspicion. B2 to B4 are treated as confirmed. Only B1 sessions can get bail. Honeytokens are tied to the session they were given to, and a cross-site request is not proof. A LOCKED session has a recovery route that needs strong identity (password and second factor), which starts a new session under raised suspicion. Report how often B2 to B4 fire on innocent traffic; do not assume zero.
 
 ## 5. Components
 
@@ -94,6 +102,8 @@ v4 parts are all kept, with honest jobs.
 
 A session is identified by a signed cookie. Before a cookie exists, use source address plus client fingerprint, and never divert a whole address because of one client (T6, T7).
 
+Suspicion survives cookie deletion: after a diversion, the account and the address plus fingerprint start with a higher score for a limited time. This raises the score, it does not block. Releases are limited per account and per address plus fingerprint, so a new session does not reset the limit.
+
 ```
 NEW -> PASSED -> DIVERTED -> PROBATION -> CLEARED
                     |            |
@@ -116,12 +126,16 @@ PASSED, DIVERTED or PROBATION -> LOCKED on B2 or B3
 2. No decoy data ever reaches production.
 3. Probation is limited: lower rate, and sensitive actions need a fresh login.
 4. Release can be revoked at any time.
+5. Internal and control calls are authenticated. No debug pages on public ports.
+6. A cleared session keeps some raised suspicion for a limited time.
+
+The values of N, T, the DENIED expiry and journal retention are set at G4 from tuning data.
 
 **Logins and writes made inside the decoy**
 
-- The decoy never receives a real password. The gateway sends logins to the real auth service, and the decoy gets only yes or no.
+- The decoy never receives a real password. The gateway sends logins to the real auth service, and the decoy gets only yes or no. The same per-account login limits apply there, because the answer confirms a password.
 - State-changing requests are held in a journal, not executed. The user sees "processing", never a false success.
-- On release, replay only allowlisted, idempotent requests through the normal checks. For everything else, ask the user to resubmit.
+- On release, replay only allowlisted, idempotent requests through the normal checks. Each journaled request carries the version of the record it was based on, and replay is refused if that has changed. Probation rules apply to replay, including fresh login for sensitive actions. For everything else, ask the user to resubmit.
 - On denial, discard the journal after the retention period.
 
 ## 7. The lawyer
@@ -134,7 +148,7 @@ If the lawyer only re-reads the scorer's signals, it is just a second threshold.
 | Bait contact | None | Touches a hidden link or honeytoken |
 | Identity after login | Valid login, known device | Many accounts, repeated failures |
 | Step-up check | Passes a fresh login or one-time code | Fails or ignores it |
-| Cause of diversion | Explained (shared address, VPN, broken links) | Not explained |
+| Cause of diversion | No credit, recorded only, because the client can choose it | Not used |
 
 **Decision method.** Add up log-likelihood ratios as evidence arrives and stop at either bound (Wald's sequential test):
 
@@ -150,7 +164,9 @@ otherwise keep watching until the ceiling
 **Rules**
 
 - Likelihoods come from tuning data only.
-- Ceiling: 15 s by default, tested at 5, 15 and 30 s. At the ceiling, offer a step-up check once, then deny.
+- Related evidence is grouped and counted once, because following links, avoiding bait and staying on task are nearly one signal.
+- The absence of a bad sign is weak evidence.
+- Ceiling: 15 s by default, tested at 5, 15 and 30 s. At the ceiling, offer a step-up check once, then deny. The clock pauses during the step-up, which has its own limit.
 - Good behaviour alone must not be enough for release, or T4 wins. Cap the evidence it can add, and require one item the attacker cannot cheaply fake.
 - Bounded queue. When full, sessions stay diverted and get the step-up offer. Never release because of load.
 - Every decision logs its evidence and reasons.
@@ -173,9 +189,9 @@ Fix this section before any results exist. Any later change goes in `DEVIATIONS.
 | E0 | No defence |
 | E1 | Block at the threshold, no decoy |
 | E2 | Divert, no release |
-| E3 | Divert, release after a fixed timeout |
-| E4 | Divert, second threshold on the scorer's own signals |
-| E5 | Divert, step-up check only |
+| E3 | Divert, release after a fixed timeout (described by Falahiazar et al. 2014) |
+| E4 | Divert, second threshold on the scorer's own signals (two thresholds: Liu et al. 2000) |
+| E5 | Divert, step-up check only, offered immediately |
 | E6 | Divert, full lawyer |
 | E7 | E6 plus rotation |
 
@@ -185,7 +201,7 @@ E3 to E5 are the simple alternatives. **If E6 does not beat them, that is the fi
 
 - Normal users with varied tasks.
 - Awkward but innocent users: VPN, shared address, broken links, API clients, password managers, night-shift workers, screen readers, slow networks.
-- Attackers T1 to T7.
+- Attackers T1 to T8, plus an attacker that searches for the best way to be released.
 - Tuning and test sets use different generators, tasks and seeds. Test data is opened once.
 
 **Metrics**
@@ -194,25 +210,28 @@ E3 to E5 are the simple alternatives. **If E6 does not beat them, that is the fi
 |---|---|
 | Wrongful diversion | Innocent sessions diverted / innocent sessions |
 | Innocent recovery | Diverted innocents released / diverted innocents |
+| Innocent interruption | Diverted innocents shown a step-up / diverted innocents |
+| Time stuck | Time in the decoy over a fixed period, unreleased sessions count the full period |
 | Time to release | Diversion to first production response (median, p95) |
-| Wrongful release | Diverted attackers released / diverted attackers |
-| Harm after release | Attacker goals reached in production after release |
+| Wrongful release | Diverted attackers released / diverted attackers, by attacker type, per session and per attacker over all tries |
+| Decoy escape | Diverted attackers who reach production without a release |
+| Harm after release | Attacker goals reached in production after release, during probation and after CLEARED. A confirmed password counts as a goal |
 | Attacker success | Attacker goals reached in production, overall |
 | Broken sessions | Sessions cut by rotation / active sessions |
 | Added latency | p50 and p95 compared with E0 |
 
 **Hypotheses (proposed targets, to approve)**
 
-- H1: E6 cuts innocent time stuck in the decoy by at least half compared with E2.
-- H2: wrongful release in E6 is at most 2%, using the upper 95% bound.
-- H3: at the same wrongful release rate, E6 recovers more innocents than E3, E4 and E5.
+- H1: E6 cuts innocent time stuck, over a fixed period, by at least half compared with E2. Also report it against E3 and E5, which are the harder comparisons.
+- H2: wrongful release in E6 is at most 2%, using the upper 95% bound, for T4 and for T8 separately. Never pool attacker types.
+- H3: at the same wrongful release rate, E6 recovers more innocents than E3, E4 and E5. The main comparison is E6 against E5, with innocent interruption reported beside it.
 - H4: rotation breaks at most 1% of active sessions.
 
 **Sample size**
 
 - At least 30 seeds per arm, with the same seeds across arms so comparisons are paired.
-- H2 needs volume: with zero wrongful releases in n attackers, the upper 95% bound is about 3/n. So test at least 300 diverted attacker sessions, and more if any are released.
-- Sessions within a seed are not independent. Bootstrap by seed.
+- H2 needs volume and independent sessions. Generate each T4 and T8 session independently, with its own seed. Use an exact binomial bound, fix n in advance, at least 300 diverted sessions for each type. Zero releases in 300 gives an upper bound of 1.0%, one gives 1.6%, two give 2.1% and fail.
+- For other metrics, sessions within a seed are not independent. Bootstrap by seed. Never bootstrap a zero count.
 - Correct for multiple comparisons in H3.
 
 **Two test beds, reported separately**
@@ -222,7 +241,7 @@ E3 to E5 are the simple alternatives. **If E6 does not beat them, that is the fi
 
 ## 10. Limits to state in the paper
 
-- Users and attackers are scripted by the same team that built the defence.
+- Users and attackers are scripted by the same team that built the defence. Results cover only the attackers tested.
 - One small app, not production traffic.
 - Likelihoods will not transfer to other apps without new tuning.
 - Shared CI machines make latency noisy. Report the spread.
@@ -250,7 +269,7 @@ legacy/       June PoC, unchanged
 
 ## 12. Build order and gates
 
-Stop at a failed gate and write down why.
+If a gate still fails after three serious attempts, write down why, skip only what depends on it, and continue. Finish G1 to G4 before starting G5.
 
 | Gate | Work | Passes when |
 |---|---|---|
@@ -262,14 +281,14 @@ Stop at a failed gate and write down why.
 | G5 | Operator, commander, spinner, rotator, investigator, central | Failover and capped rotation pass tests |
 | G6 | Cluster on GitHub Actions | One scripted attack and one innocent recovery pass with real components |
 | G7 | Run the experiments | Raw data committed, analysis reproducible with one command |
-| G8 | Attack the lawyer (T4, T5, T7) | Results reported, good or bad |
+| G8 | Attack the lawyer (T4, T5, T7, T8, searching attacker) | Results reported, good or bad |
 | G9 | Paper draft and EXPLAIN.md | Every number traces to a results file |
 
 G1 to G4 already make a publishable core. If usage runs out, stop there cleanly before starting G5.
 
 ## 13. Decisions for Umesh
 
-Defaults apply if you just say "approved".
+Approved on 26 Dec 2026 with the defaults below.
 
 | # | Decision | Default |
 |---|---|---|

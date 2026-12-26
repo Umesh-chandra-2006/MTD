@@ -2,14 +2,14 @@
 
 **Done**
 - Spec drafted, June PoC audited.
-- G0 research: `docs/G0-report.md`. The mechanism is not new (1998, 2000). A narrower, empirical claim is proposed.
+- G0 approved 26 Dec 2026. SPEC.md is now v2 with P1 to P15. Research: `docs/G0-report.md`. The mechanism is not new (1998, 2000). A narrower, empirical claim is proposed.
 - SPEC.md section 2 re-run: all eleven findings hold, three added.
 
 **Next**
-- Wait for the owner's reply to G0. After "approved": apply P1 to P15 to SPEC.md, commit, start G1.
+- G1: schemas, demo app, funnel, gateway, real signals.
 
 **Blocked**
-- Approval of the G0 report and SPEC.md section 13.
+- Nothing blocks G1.
 - The novelty wording cannot be final until the 2006 DAIS journal paper is read.
 - The repository is public, but CLAUDE.md and D3 say private. Only the owner should change this.
 
