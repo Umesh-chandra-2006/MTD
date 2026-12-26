@@ -21,12 +21,12 @@ def check_write(method, path, body) -> Resp:
     if (method, path) == ("POST", "/api/orders"):
         try:
             ok = 1 <= int(body.get("item", 0)) <= ITEMS
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             ok = False
     elif (method, path) in REPLAYABLE:
         ok = isinstance(body.get("value"), str) and 1 <= len(body["value"]) <= 80
     elif (method, path) == ("POST", "/api/transfer"):
-        ok = isinstance(body.get("to"), str) and isinstance(body.get("amount"), (int, float))
+        ok = isinstance(body.get("to"), str) and type(body.get("amount")) in (int, float) and 0 < body["amount"] <= 10_000
     else:
         return js({"error": "not found"}, 404)
     return js(PROCESSING, 202) if ok else js({"error": "bad request"}, 400)

@@ -1,7 +1,13 @@
 """G2: diversion gives no obvious error; no real password or data in the decoy."""
 import json, re
-from helpers import Browser, new_stack
+from helpers import Browser, new_stack as _stack
 from src.common.web import to_dict
+
+
+def new_stack(params_update=None):
+    """No lawyer here (arm E2), so sessions stay in the decoy while we inspect it."""
+    return _stack(params_update={"arm": "E2", **(params_update or {})})
+
 
 BAD = [f"/missing{i}" for i in range(12)]
 

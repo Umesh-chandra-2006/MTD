@@ -8,12 +8,14 @@
   `.venv/bin/pytest -q tests/test_g1.py`: `18 passed`
 - **G2 passed.** Same pages before and after diversion, no real password, name or address sent to the decoy, writes held.
   `.venv/bin/pytest -q tests/test_g2.py`: `15 passed`
+- **G3 passed.** An innocent diverted session returns to production end to end, in process and over real HTTP.
+  `.venv/bin/pytest -q`: `70 passed`. Hostile review done: eight problems found and fixed.
 
 **Next**
-- G3: lawyer, release, probation.
+- G4: traffic, simulation, tuning, then freeze and tag.
 
 **Blocked**
-- Nothing blocks G3.
+- Nothing blocks G4.
 - The novelty wording cannot be final until the 2006 DAIS journal paper is read.
 - The repository is public, but CLAUDE.md and D3 say private. Only the owner should change this.
 

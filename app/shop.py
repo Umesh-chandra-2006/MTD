@@ -3,12 +3,13 @@
 It contains two deliberate weaknesses (search injection, file path traversal) and one unlinked page, so that an
 attacker has real goals to reach. They only return marker strings.
 """
-import random
+import random, re
 from hashlib import sha256
 from src.common.web import Req, Resp, page
-from src.scorer.scorer import PAYLOAD
 from app.rules import js, check_write, REPLAYABLE, LOGIN_FIRST
 
+# Wider than the scorer's pattern on purpose, so that some working exploits go unrecognised.
+INJECTION = re.compile(r"'\s*(or\b|and\b|\|\||/\*|union)", re.I)
 CATALOG = [(i, f"{a} {b}") for i, (a, b) in enumerate(
     [(a, b) for a in ("Oak", "Steel", "Linen", "Glass", "Cork") for b in ("table", "lamp", "chair", "shelf", "bowl", "rug", "mirror", "clock")], 1)]
 PER_PAGE = 8
@@ -115,7 +116,7 @@ class Shop:
             return page(CATALOG[int(p[7:]) - 1][1], ["In stock"], [("/items", "Items"), ("/account", "Account")])
         if p == "/search":
             t = str(q.query.get("q", ""))
-            if PAYLOAD.search(t):
+            if INJECTION.search(t):
                 return page("Search", [self.secret_for(q)])
             hits = [(f"/items/{i}", n) for i, n in CATALOG if t and t.lower() in n.lower()]
             return page("Search", [f"{len(hits)} results"], hits + [("/", "Home")])

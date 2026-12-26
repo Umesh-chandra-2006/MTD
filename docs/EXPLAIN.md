@@ -35,3 +35,27 @@ Decisions worth knowing:
 
 What still gives the copy away: a logged-in user sees a made-up address and orders. We cannot avoid this without
 showing real data to a suspect. It is a stated limit.
+
+## G3: the lawyer and safe release
+
+- **Lawyer** (`src/lawyer`): works on one question. Should this visitor go back to the real shop? It adds up evidence for
+  and against. Enough "for" means release, enough "against" means deny, and otherwise it keeps watching.
+- **Good behaviour is capped.** Anyone can act nicely for 15 seconds, so that alone never frees anybody. There must also
+  be something hard to fake: a known device, or a one-time code.
+- **Step-up check**: if 15 seconds pass without an answer, we ask for the code, once.
+- **Probation**: a released visitor gets a new cookie, a speed limit, and must confirm with a code before sensitive
+  actions such as sending money. Clean behaviour ends probation.
+- **Replay**: held changes are carried out only if repeating them is harmless and nobody changed the record meanwhile.
+  For the rest we ask the user to send them again.
+- **Limits**: two releases per account per hour, so trying again and again does not pay. If the lawyer is busy or broken,
+  nobody is released by accident.
+
+### Hostile review after G3
+
+I attacked my own code and fixed eight problems, each now covered by `tests/test_review_g3.py`: a step-up that carried
+over to another account, password guessing through `/verify` that was not scored, parallel guesses passing the limit,
+odd numbers crashing a page, unlimited memory, the wrong one of two edits being replayed, a lock that hit neighbours,
+and a demo shop whose weak spot used the scorer's own pattern, which would have made our results look too good.
+
+Known and accepted: a thief who has the right password can use up the owner's code attempts for five minutes. The
+alternative is unlimited guessing.

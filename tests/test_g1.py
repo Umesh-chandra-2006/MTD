@@ -54,7 +54,8 @@ def test_exploit_request_never_reaches_production_after_threshold():
     b.get("/")
     for _ in range(3):
         b.get("/search", dt=1, query={"q": "' OR 1=1 --"})
-    assert s.last_target == "decoy"
+    assert s.last_target != "prod" and s.app.secret not in str(s.ledger.events)
+    assert [t for t, q in s.targets if q.path == "/search"].count("prod") == 0
 
 
 def test_client_cannot_forge_identity_or_reach_internal_paths():

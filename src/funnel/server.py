@@ -67,5 +67,5 @@ def make_funnel(key, upstreams, params, ledger=None):
 if __name__ == "__main__":
     from app.server import key_from_env
     p = os.environ.get("MTD_PARAMS")
-    web.run_app(make_funnel(key_from_env(), {"prod": os.environ["APP_URL"], "decoy": os.environ["DECOY_URL"]},
+    web.run_app(make_funnel(key_from_env(), {"prod": os.environ["APP_URL"], "decoy": os.environ["DECOY_URL"], "lawyer": os.environ["LAWYER_URL"]},
                             Params.load(p) if p else Params(), Ledger(os.environ.get("MTD_LEDGER"))), port=int(os.environ.get("PORT", 8000)))

@@ -4,6 +4,8 @@ from src.common.config import Params
 from src.common.ledger import Ledger
 from src.decoy.decoy import Decoy
 from src.gateway.gate import Gate
+from src.lawyer.lawyer import Lawyer
+from src.common.web import Resp
 
 
 class Clock:
@@ -22,6 +24,7 @@ class Stack:
             setattr(self.params, k, v)
         n = iter(range(10**9))
         self.gate = Gate(self.params, key, self.ledger, self.clock, ids=lambda: f"s{next(n)}", **gate_args)
+        self.lawyer, self.lawyer_down = Lawyer(self.params), False
         self.last_target = None
         self.targets = []
 
@@ -35,4 +38,7 @@ class Stack:
             self.targets.append((target, q))
             if q.method != "RPC":
                 self.last_target = target
-            ans = (self.app if target == "prod" else self.decoy).handle(q)
+            if target == "lawyer":
+                ans = Resp(502) if self.lawyer_down else self.lawyer.handle(q)
+            else:
+                ans = (self.app if target == "prod" else self.decoy).handle(q)

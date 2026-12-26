@@ -21,6 +21,7 @@ async def _serve(app):
 async def http_stack():
     from app.server import make_app
     from app.shop import Shop
+    from src.lawyer.lawyer import Lawyer
     from src.decoy.server import make_decoy
     from src.funnel.server import make_funnel
     key = b"test-key-test-key-test-key-test-"
@@ -28,9 +29,11 @@ async def http_stack():
     h.shop = Shop(seed=1)
     ra, h.app_url = await _serve(make_app(h.shop, key))
     rd, h.decoy_url = await _serve(make_decoy(key))
-    fapp = make_funnel(key, {"prod": h.app_url, "decoy": h.decoy_url}, Params())
+    params = Params()
+    rl, lawyer_url = await _serve(make_app(Lawyer(params), key))
+    fapp = make_funnel(key, {"prod": h.app_url, "decoy": h.decoy_url, "lawyer": lawyer_url}, params)
     rf, h.url = await _serve(fapp)
     h.gate = fapp["gate"]
     yield h
-    for r in (rf, rd, ra):
+    for r in (rf, rl, rd, ra):
         await r.cleanup()
