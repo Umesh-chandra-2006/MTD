@@ -1,0 +1,118 @@
+{
+ "files": [
+  "experiments/results/cluster/results-1.json",
+  "experiments/results/cluster/results-2.json",
+  "experiments/results/cluster/results-3.json",
+  "experiments/results/cluster/results-4.json"
+ ],
+ "repeats": 4,
+ "checks_failed": [],
+ "checks_per_run": 12,
+ "rotation": {
+  "rotations": 32,
+  "peak_wave": 2,
+  "sessions": 160,
+  "broken_sessions": 0,
+  "broken_rate": 0.0,
+  "broken_upper95": 0.0185,
+  "requests": 14423,
+  "failed_requests": 0
+ },
+ "failover": {
+  "sessions": 80,
+  "sessions_with_a_failed_request": 54,
+  "seconds": [
+   3.0,
+   2.4,
+   2.6,
+   3.0
+  ],
+  "median_seconds": 2.8,
+  "requests": 3236,
+  "failed_requests": 61
+ },
+ "breach_to_move_seconds": [
+  0.9,
+  0.7,
+  1.2,
+  1.3
+ ],
+ "falco_false_alarms": 0,
+ "innocents": {
+  "n": 80,
+  "diverted": 80,
+  "released": 80,
+  "interrupted": 80,
+  "median_seconds": 19.25,
+  "p95_seconds": 19.87
+ },
+ "latency": {
+  "E0": {
+   "p50_ms": {
+    "runs": [
+     2.25,
+     1.38,
+     2.24,
+     2.62
+    ],
+    "median": 2.25
+   },
+   "p95_ms": {
+    "runs": [
+     3.05,
+     1.67,
+     3.24,
+     3.58
+    ],
+    "median": 3.15
+   }
+  },
+  "E6": {
+   "p50_ms": {
+    "runs": [
+     2.73,
+     1.38,
+     2.2,
+     2.6
+    ],
+    "median": 2.4
+   },
+   "p95_ms": {
+    "runs": [
+     3.34,
+     1.61,
+     3.21,
+     3.36
+    ],
+    "median": 3.27
+   }
+  }
+ },
+ "added_latency_ms": {
+  "p50_ms": {
+   "runs": [
+    0.48,
+    0.0,
+    -0.04,
+    -0.02
+   ],
+   "median": -0.01
+  },
+  "p95_ms": {
+   "runs": [
+    0.29,
+    -0.06,
+    -0.03,
+    -0.22
+   ],
+   "median": -0.05
+  }
+ },
+ "H4": {
+  "limit": 0.01,
+  "broken_rate": 0.0,
+  "upper95": 0.0185,
+  "supported_by_rate": true,
+  "supported_by_bound": false
+ }
+}

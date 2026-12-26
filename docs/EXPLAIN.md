@@ -90,3 +90,54 @@ An ID check proves who you are, not that you mean well.
 - **Investigator**: reads the log after an incident and says breach, crash or "not sure".
 - **Central**: gives the commander a pass that expires, and holds new rules until a person approves them. If Central is
   down, the shop stays open and nothing new is accepted.
+
+## G6: running it on real machines
+
+Until now everything ran as plain programs. Here the same parts run as separate containers in a small **Kubernetes**
+cluster that GitHub starts for us and throws away afterwards. Four copies of the test run each time.
+
+- **Network rules** (Cilium) say who may talk to whom. From outside, only the shop door and the tripwire answer.
+- **Falco** watches what programs start inside a container. The shop only ever runs Python, so anything else is a sign of
+  a break-in, and the commander then moves the shop to a fresh container.
+- **A lesson.** The first run was all green, but Falco had also blamed a healthy container. We made the test stricter
+  and found hundreds of false alarms: the cluster runs small helper programs when a container starts. The alarm had been
+  ringing all the time, so the green check proved little. The rule now ignores those helpers, and a new test checks that
+  a break-in cannot hide by copying a helper's name.
+
+## G7: the results
+
+The test visitors were opened once, after the settings were locked. The numbers are in `experiments/results/summary.json`
+and the paper takes them from there.
+
+- **The lawyer did not beat the simple ID check.** Both brought back a little under half of the wrongly diverted people,
+  and both asked all of them for a code.
+- **Both are safe against attackers without the code.** Neither released a single one out of 500 of each kind.
+- **Neither stops an attacker who opened a real account.** All 500 were released.
+- **Simply waiting (the timeout) helps honest people most, and attackers just as much.**
+- Our targets: H1 (half the time stuck) failed. H2 (at most 2% wrongly released) held, for the attacker types it names.
+  H3 (better than the simple rules) failed. H4 (rotation breaks at most 1% of visits) held by the measured rate, but we
+  tested too few visits to be 95% sure of it.
+
+This is a useful answer, not a failure of the project. It says: before you build a clever judge, try asking for ID.
+
+**A side effect we did not expect.** A refusal ends after two minutes. An attacker who keeps coming back gets fresh
+tries at the real shop. Longer refusals stop most of that, but honest people then stay stuck longer.
+
+## G8: attacking our own lawyer
+
+- **A searching attacker** tried 150 ways to behave. None fooled the locked version. A looser lawyer released about one in nine.
+- **A flood** of fake cases filled the queue. The queue then falls back to the ID check, and never lets people out.
+- **Framing** someone else did not work in our tests.
+
+A second hostile review fixed four more problems (`tests/test_review_g8.py`): one shared key opened every internal door,
+so now each part has its own; a request could hide its size; the event list could fill the memory; and the two funnels
+copied everything twice a second, which a flood could turn into a slowdown.
+
+## G9: the paper
+
+`make paper` rebuilds every number, table and figure from the raw results. The text cannot contain a measured value that
+no results file provides: the build stops. `make rerun` repeats the whole simulated experiment.
+
+Words you will meet in it: **recovery** is the share of wrongly diverted people who get back, **wrongful release** is the
+share of attackers let out, and an **upper 95% bound** is the worst rate that still fits what we saw. Zero out of 500
+does not prove zero. It means the true rate is very likely below 0.6%.

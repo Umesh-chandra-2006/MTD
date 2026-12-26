@@ -65,6 +65,7 @@ def others(search, frame, flood, rec, post, clu):
     num["H4.rate"] = "met" if clu["H4"]["supported_by_rate"] else "not met"
     num["H4.bound"] = "met" if clu["H4"]["supported_by_bound"] else "not met"
     num["fail.lo"], num["fail.hi"], num["fail.requests"], num["fail.failed"] = min(f["seconds"]), max(f["seconds"]), f["requests"], f["failed_requests"]
+    num["fail.sessions"], num["fail.hit"] = f["sessions"], f["sessions_with_a_failed_request"]
     num["fail.share"] = pct(f["failed_requests"] / f["requests"])
     b = [x for x in clu["breach_to_move_seconds"] if x is not None]
     num["breach.lo"], num["breach.hi"], num["falco.false"] = min(b), max(b), clu["falco_false_alarms"]

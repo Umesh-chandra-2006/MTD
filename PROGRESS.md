@@ -19,13 +19,35 @@
   cap of 3. Five rotations under load broke no request.
   `.venv/bin/pytest -q tests/test_g5.py`: all pass (whole suite: `101 passed`).
 
+- **G6 passed.** Run 51962838590, four repeats, 12 checks each, none failed. Raw files: `experiments/results/cluster/`.
+  One scripted attack was contained and 80 of 80 diverted innocent users returned, with real components.
+  An earlier green run was rejected because Falco was raising false alarms (D-14). The second run failed on the
+  stricter check, the rule was fixed, and later runs pass.
+  ```
+  PASS attack never gets the production secret {"secret": false, "last_status": 403, "honeytoken_seen": false}
+  PASS diverted innocent users return to production {"diverted": 20, "released": 20}
+  PASS Falco raises no alarm on normal pods {"count": 0, "examples": []}
+  ```
+  (From run 51961784849, the same code. The stored run has the same checks in its result files.)
+- **G7 passed** as a gate: raw data committed, analysis is one command (`make results`). The findings are mixed:
+  H1 not supported, H2 supported, H3 not supported, H4 met by the measured rate but not by its upper bound.
+  ```
+  E5 recovery 46.5%, E6 recovery 47.9%, difference +1.4 points, interval -1.1 to 3.8, corrected p 0.295
+  T4 and T8 released by E6: 0 of 500 each, upper bound 0.6%. T4r released: 500 of 500
+  ```
+- **G8 passed.** Results in `experiments/results/g8/`. Searching attacker: 0 of 500 released by the frozen lawyer, 54 of
+  500 by the looser one. Second hostile review done, four problems fixed. Whole suite: `108 passed in 19.29s`.
+- **G9 passed.** `paper/paper.pdf`, 4 pages, built with `make paper`. The build stops if the text uses a number that no
+  results file provides.
+
 **Next**
-- G6: the same system on a kind cluster in GitHub Actions.
+- The owner reads the paper and adds author names. Exact next command: `make paper`.
 
 **Blocked**
-- Nothing blocks G6.
-- The novelty wording cannot be final until the 2006 DAIS journal paper is read.
+- The novelty wording cannot be final until the 2006 DAIS journal paper is read (doi:10.1016/j.jnca.2005.03.001).
 - The repository is public, but CLAUDE.md and D3 say private. Only the owner should change this.
+- D6: a senior security reviewer should read SPEC.md sections 3, 4 and 7 before submission.
+- The tag `params-frozen` exists only where it is recreated (D-12).
 
 **Assumptions**
 - The 1998 paper is described from its abstract and from the later papers that cite it.
