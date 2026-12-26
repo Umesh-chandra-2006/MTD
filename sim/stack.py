@@ -15,9 +15,11 @@ class Clock:
 
 
 class Stack:
-    def __init__(self, params=None, seed=1, users=200, key=b"sim-key-sim-key-sim-key-sim-key-", **gate_args):
+    def __init__(self, params=None, seed=1, users=200, key=b"sim-key-sim-key-sim-key-sim-key-", params_update=None, **gate_args):
         self.params, self.clock, self.ledger = params or Params(), Clock(), Ledger()
         self.app, self.decoy = Shop(seed, users), Decoy(seed)
+        for k, v in (params_update or {}).items():
+            setattr(self.params, k, v)
         n = iter(range(10**9))
         self.gate = Gate(self.params, key, self.ledger, self.clock, ids=lambda: f"s{next(n)}", **gate_args)
         self.last_target = None

@@ -13,6 +13,7 @@ class Req:
     cookies: dict = field(default_factory=dict)
     addr: str = ""
     user: str | None = None       # set by the funnel only, never copied from the client
+    tag: str = ""                 # a per-session label for hidden links and honeytokens, also set by the funnel
 
     def header(self, name, default=""):
         n = name.lower()

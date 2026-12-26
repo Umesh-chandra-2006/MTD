@@ -19,3 +19,19 @@ Decisions worth knowing:
   misbehave and get you treated as an attacker.
 - **Internal calls are signed**, so nobody can talk to the shop or the decoy directly.
 - **The demo shop has weak spots on purpose**, so that attackers have something real to win. They only return marker text.
+
+## G2: the copy shop
+
+- **Decoy** (`src/decoy`): looks the same as the real shop but holds made-up customer data. It is told an alias, never
+  the visitor's real name, password or address.
+- **Login broker** (in the gateway): someone in the copy can still log in. The gateway checks the password with the real
+  system and tells the copy nothing. The same limit on wrong guesses applies in both places, because "yes, that
+  password is right" is useful to a thief.
+- **Journal** (in the gateway): if you change something while in the copy, the change is written on a waiting list and
+  not carried out. You see "processing". The real shop uses the same word, so the wording does not give the copy away.
+- **Honeytokens**: fake keys planted in the copy. Using one is strong proof of an attack, so that session is locked.
+  Each key belongs to one session, so tricking someone else into using it locks the thief, not the victim.
+- **Hidden link**: people cannot see it, but programs that collect every link can. The real shop has one too.
+
+What still gives the copy away: a logged-in user sees a made-up address and orders. We cannot avoid this without
+showing real data to a suspect. It is a stated limit.

@@ -15,6 +15,13 @@ class Params:
         "rate": 60, "notfound": 8, "payload": 1, "login_fail": 5, "accounts": 3, "denied": 5})
     # Suspicion memory
     memory: float = 1800.0
+    # Logins, applied in production and in the decoy alike
+    login_window: float = 300.0
+    login_max_pair: int = 5             # failures per account and client group
+    login_max_group: int = 15           # failures per client group
+    login_max_account: int = 50         # failures per account, all clients
+    # Journal
+    journal_max: int = 20
 
     @classmethod
     def load(cls, path):

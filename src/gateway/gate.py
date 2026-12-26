@@ -3,13 +3,16 @@
 `handle` is a generator. It yields (target, request) when it needs an upstream answer and returns the final response.
 The simulator answers the yields directly and the HTTP funnel answers them over the network, so both run this same code.
 """
-import secrets
+import json, re, secrets
+from collections import deque
+from app.rules import check_write, js, LOGIN_FIRST, REPLAYABLE
 from src.common.auth import mac, token, untoken
 from src.common.schemas import DivertEvent
 from src.common.web import Resp, Req, page
 from src.scorer.scorer import Scorer, Window
 
 BLOCKED_PREFIX = ("/auth/", "/internal/", "/_", "/journal/")
+TOKEN = re.compile(r"rk_([0-9a-f]{24})")
 MEMBER = ("NEW", "PASSED", "PROBATION", "CLEARED")
 
 
@@ -20,6 +23,7 @@ class Session:
         self.state, self.epoch, self.w = "NEW", 0, Window()
         self.user, self.login_t, self.known_device = None, None, False
         self.diverted_t, self.diverts = None, 0
+        self.journal = []                  # writes held while diverted
         self.reissue = False               # send a new cookie with the next response
 
 
@@ -30,6 +34,8 @@ class Gate:
         self.scorer = Scorer(params)
         self.sessions, self.keyless = {}, {}
         self.suspect = {}                  # group or account -> time until which suspicion is raised
+        self.fails = {}                    # login failures: key -> times
+        self.tags = {}                     # honeytoken tag -> session
         self.history = {}                  # account -> sessions that ended or were cleared without trouble
 
     # Identity -------------------------------------------------------------------------------------------------
@@ -76,6 +82,48 @@ class Gate:
             out[s.state] = out.get(s.state, 0) + 1
         return out
 
+    # Confirmed breaches: no bail -------------------------------------------------------------------------------
+    def lock(self, s, cause):
+        if s.state != "LOCKED":
+            s.state = "LOCKED"
+            s.journal.clear()
+            self.raise_suspicion(s, self.clock())
+            self.ledger.append("lock", self.clock(), session=s.id, cause=cause)
+
+    def tripwire(self, group):
+        """B2. Called by the Tier B decoy, which nobody has a reason to contact."""
+        for s in [*self.sessions.values(), *self.keyless.values()]:
+            if s.group == group:
+                self.lock(s, "tripwire")
+
+    def tag(self, s):
+        return mac(self.key, "tag", s.id)[:24]
+
+    def check_honeytoken(self, s, req):
+        """B3. Locks the session the token was given to. Whoever else sends it is only recorded, so that a planted
+        link cannot get an innocent visitor locked (T7)."""
+        text = " ".join([req.path, *map(str, req.query.values()), *map(str, req.body.values()), req.header("X-Api-Key"), req.header("Authorization")])
+        for t in TOKEN.findall(text):
+            owner = self.tags.get(t)
+            if owner:
+                self.lock(owner, "honeytoken")
+                if owner is not s:
+                    self.ledger.append("foreign_token", self.clock(), session=s.id, owner=owner.id)
+
+    # Login limits ---------------------------------------------------------------------------------------------
+    def login_keys(self, user, group):
+        return ((("pair", user, group), self.p.login_max_pair), (("group", group), self.p.login_max_group),
+                (("acct", user), self.p.login_max_account))
+
+    def login_blocked(self, user, group, now):
+        for k, limit in self.login_keys(user, group):
+            q = self.fails.get(k)
+            while q and q[0] < now - self.p.login_window:
+                q.popleft()
+            if q and len(q) >= limit:
+                return True
+        return False
+
     # Requests -------------------------------------------------------------------------------------------------
     def handle(self, req: Req):
         now = self.clock()
@@ -100,8 +148,11 @@ class Gate:
 
     def route(self, s, me, req, now):
         """`s` is judged. `me` holds identity: they differ only when the request had no cookie."""
+        self.check_honeytoken(s, req)
         self.scorer.before(s.w, req, now)
         self.judge(s, now)
+        if s.state == "LOCKED":
+            return page("Session closed", ["This session was closed for security reasons."], [("/recover", "Recover access")], status=403)
         if req.path == "/login" and req.method == "POST":
             resp = yield from self.login(s, me, req, now)
         else:
@@ -111,19 +162,43 @@ class Gate:
         return resp
 
     def forward(self, s, me, req, now):
-        target = "prod" if s.state in MEMBER else "decoy"
-        up = Req(req.method, req.path, req.query, {}, req.body, {}, "", me.user)
-        return (yield target, up)
+        """Production gets the real user. The decoy gets an alias, a path and a query, and never a write."""
+        if s.state in MEMBER:
+            return (yield "prod", Req(req.method, req.path, req.query, {}, req.body, {}, "", me.user, self.tag(s)))
+        if req.method != "GET":
+            return (yield from self.hold(s, me, req, now))
+        t = self.tag(s)
+        if len(self.tags) < 100_000:
+            self.tags[t] = s
+        alias = "c" + mac(self.key, "alias", me.user)[:12] if me.user else None
+        return (yield "decoy", Req("GET", req.path, req.query, {}, {}, {}, "", alias, t))
+
+    def hold(self, s, me, req, now):
+        """Journal a write instead of running it. The answer is the one production would give."""
+        if me.user is None:
+            return js(*LOGIN_FIRST)
+        ans = check_write(req.method, req.path, req.body)
+        if ans.status == 202 and len(s.journal) < self.p.journal_max:
+            field, version = REPLAYABLE.get((req.method, req.path)), None
+            if field:
+                r = yield "prod", Req("RPC", "/internal/version", body={"user": me.user, "resource": field})
+                version = json.loads(r.body)["result"] if r.status == 200 else None
+            s.journal.append({"method": req.method, "path": req.path, "body": dict(req.body), "version": version, "t": now, "user": me.user})
+        return ans
 
     def login(self, s, me, req, now):
         """The gateway checks passwords with the real auth service. No other component sees them."""
         user, pw = str(req.body.get("user", "")), str(req.body.get("password", ""))
+        if self.login_blocked(user, s.group, now):
+            return page("Log in", ["Too many attempts, try again later"], [("/login", "Log in")], status=429)
         r = yield "prod", Req("RPC", "/auth/check", body={"user": user, "password": pw})
         ok = '"result": true' in r.body
         now = self.clock()
         known = ok and untoken(self.key, "dev", req.cookies.get("dev")) == user
         self.scorer.login(s.w, user, ok, known, now)
         if not ok:
+            for k, _ in self.login_keys(user, s.group):
+                self.fails.setdefault(k, deque()).append(now)
             return page("Log in", ["Wrong user or password"], [("/login", "Log in")], status=401)
         me.user, me.login_t, me.known_device = user, now, known
         me.epoch += 1                       # a new cookie on login stops session fixation

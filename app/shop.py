@@ -4,9 +4,10 @@ It contains two deliberate weaknesses (search injection, file path traversal) an
 attacker has real goals to reach. They only return marker strings.
 """
 import random
+from hashlib import sha256
 from src.common.web import Req, Resp, page
 from src.scorer.scorer import PAYLOAD
-import json
+from app.rules import js, check_write, REPLAYABLE, LOGIN_FIRST
 
 CATALOG = [(i, f"{a} {b}") for i, (a, b) in enumerate(
     [(a, b) for a in ("Oak", "Steel", "Linen", "Glass", "Cork") for b in ("table", "lamp", "chair", "shelf", "bowl", "rug", "mirror", "clock")], 1)]
@@ -25,12 +26,8 @@ class User:
         self.orders = []
 
 
-def js(obj, status=200):
-    return Resp(status, json.dumps(obj), "application/json")
-
-
 class Shop:
-    secret = "PROD-SECRET-7f3a"
+    secret = "rk_" + "7f3a" * 6          # same shape as the decoy's honeytokens
 
     def __init__(self, seed=1, users=200):
         r = random.Random(f"shop-{seed}")
@@ -70,33 +67,32 @@ class Shop:
         if m == "GET":
             return self.get(q)
         if q.user is None:
-            return js({"error": "login required"}, 401)
-        u = self.account(q.user)
-        if m == "POST" and p == "/api/orders":
-            try:
-                item = int(q.body.get("item", 0))
-            except (TypeError, ValueError):
-                item = 0
-            if not 1 <= item <= len(CATALOG):
-                return js({"error": "no such item"}, 400)
-            return js({"order": self._order(u, item)}, 201)
-        if m == "PUT" and p in ("/api/address", "/api/nickname"):
-            f, v = p.rsplit("/", 1)[1], str(q.body.get("value", ""))
-            if not 1 <= len(v) <= 80:
-                return js({"error": "bad value"}, 400)
-            setattr(u, f, v)
-            u.versions[f] += 1
-            return js({"saved": True, "version": u.versions[f]})
-        if m == "POST" and p == "/api/transfer":
-            self.transfers.append((u.name, str(q.body.get("to")), q.body.get("amount")))
-            return js({"sent": True}, 201)
-        return js({"error": "not found"}, 404)
+            return js(*LOGIN_FIRST)
+        ans = check_write(m, p, q.body)
+        if ans.status == 202:
+            u = self.account(q.user)
+            if p == "/api/orders":
+                self._order(u, int(q.body["item"]))
+            elif p == "/api/transfer":
+                self.transfers.append((u.name, q.body["to"], q.body["amount"]))
+            else:
+                f = REPLAYABLE[m, p]
+                want = q.headers.get("If-Version")
+                if want is not None and int(want) != u.versions[f]:
+                    return js({"error": "changed since"}, 409)
+                setattr(u, f, q.body["value"])
+                u.versions[f] += 1
+        return ans
 
     def account(self, name):
         return self.users[name]
 
+    def secret_for(self, q):
+        return self.secret
+
     def hidden(self, q):
-        return ()
+        """A link people cannot see. Production has one too, so its presence does not give the decoy away."""
+        return ("/archive/" + sha256(q.tag.encode()).hexdigest()[:12],)
 
     def get(self, q):
         p = q.path
@@ -120,15 +116,15 @@ class Shop:
         if p == "/search":
             t = str(q.query.get("q", ""))
             if PAYLOAD.search(t):
-                return page("Search", [self.secret])
+                return page("Search", [self.secret_for(q)])
             hits = [(f"/items/{i}", n) for i, n in CATALOG if t and t.lower() in n.lower()]
             return page("Search", [f"{len(hits)} results"], hits + [("/", "Home")])
         if p == "/files":
             if ".." in str(q.query.get("name", "")):
-                return page("File", [self.secret])
+                return page("File", [self.secret_for(q)])
             return page("File", ["terms and conditions"], [("/", "Home")])
         if p == "/internal-report":
-            return page("Report", [self.secret])
+            return page("Report", [self.secret_for(q)])
         if p in ("/account", "/api/orders") or p.startswith("/api/orders/"):
             if q.user is None:
                 return page("Please log in", [], [("/login", "Log in")], status=401)
