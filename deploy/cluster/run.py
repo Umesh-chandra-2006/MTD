@@ -98,13 +98,30 @@ def main():
     OUT["rotation"] = {"rotations": n, "peak_wave": peak, **result(p)}
     check("rotation happened and stayed within the cap", n >= 3 and peak <= 3, {k: v for k, v in OUT["rotation"].items() if k != "latencies_ms"})
 
+    # Falco must stay silent while nothing is wrong. Everything so far, 8 rotations included, was normal for the pods.
+    def alarms():
+        out = []
+        for line in sh("kubectl", "-n", "falco", "logs", "-l", "app.kubernetes.io/name=falco", "-c", "falco", "--tail=-1").splitlines():
+            if line.startswith("{") and "Unexpected program" in line:
+                f = json.loads(line)["output_fields"]
+                out.append({k: f.get(k) for k in ("k8s.pod.name", "proc.cmdline")})
+        return out
+    before = alarms()
+    OUT["falco_false_alarms"] = {"count": len(before), "examples": before[:10]}
+    check("Falco raises no alarm on normal pods", not before, OUT["falco_false_alarms"])
+
     # Breach: an unexpected program in the active app pod must make Falco fire and the app move.
     bad = ctl("state")["active"]
     t = time.time()
     sh("kubectl", "-n", "mtd", "exec", bad, "--", "/bin/ls", "/", ok=False)
     moved = until(lambda: ctl("state")["active"] != bad, 60)
     st = ctl("state")
-    check("a strange program in a pod makes the app move", moved and any(e["kind"] == "pod_breach" for e in st["events"]), {"seconds": round(time.time() - t, 1), "events": st["events"][-4:]})
+    took = round(time.time() - t, 1)
+    time.sleep(5)
+    new = alarms()[len(before):]
+    named = {a["k8s.pod.name"] for a in new}
+    check("a strange program in a pod makes the app move, and only that pod is accused", moved and named == {bad}, {"seconds": took, "alarms": new[:6]})
+    OUT["breach_to_move_seconds"] = took
     check("the breached pod is gone", until(lambda: bad not in sh("kubectl", "-n", "mtd", "get", "pods", "-o", "name"), 60))
 
     # Failover under load.
@@ -118,10 +135,10 @@ def main():
     check("the passive funnel takes over", ok and ctl("state")["funnel"] != old, {k: v for k, v in OUT["failover"].items() if k != "latencies_ms"})
 
     # Latency, with and without the defence. Same clients, same machine, one after the other.
-    for arm in ("E6", "E0"):
-        if arm == "E0":
-            deploy("E0")
-            time.sleep(3)
+    # The order alternates between repeats, so that a warm-up effect cannot favour one side.
+    for arm in (("E6", "E0") if int(sys.argv[2]) % 2 else ("E0", "E6")):
+        deploy(arm)
+        time.sleep(3)
         client("load", "load", 20, 10)
         OUT[f"latency_{arm}"] = client("load", "load", 20, 60)
         print(arm, {k: v for k, v in OUT[f"latency_{arm}"].items() if k != "latencies_ms"}, flush=True)

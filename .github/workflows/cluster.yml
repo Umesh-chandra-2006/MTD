@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        repeat: [1, 2, 3]
+        repeat: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - name: Install kind, helm and cilium
@@ -46,7 +46,7 @@ jobs:
             --set falco.http_output.url=http://commander.mtd:8005/falco/$FALCO_TOKEN
           kubectl -n falco rollout status ds/falco --timeout=240s || { kubectl -n falco describe pods; kubectl -n falco logs ds/falco --all-containers --tail=50; exit 1; }
       - name: Run the scripted attack, the recovery and the measurements
-        run: python3 deploy/cluster/run.py results-${{ matrix.repeat }}.json
+        run: python3 deploy/cluster/run.py results-${{ matrix.repeat }}.json ${{ matrix.repeat }}
       - name: Show what happened if it failed
         if: failure()
         run: |
