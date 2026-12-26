@@ -1,0 +1,14 @@
+{
+ "own account": {
+  "attackers": 100,
+  "tries_each": 10,
+  "let_back_in_total": 200,
+  "most_for_one_attacker": 2
+ },
+ "thief without the code": {
+  "attackers": 100,
+  "tries_each": 10,
+  "let_back_in_total": 0,
+  "most_for_one_attacker": 0
+ }
+}

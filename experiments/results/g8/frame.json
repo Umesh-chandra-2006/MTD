@@ -1,0 +1,24 @@
+{
+ "framers=0": {
+  "innocents": 480,
+  "diverted": 71,
+  "locked": 0,
+  "recovered": 37,
+  "recovery": 0.5211,
+  "interrupted": 71,
+  "mean_stuck": 352.8,
+  "queue_full_offers": 0,
+  "framing_attempts": 0
+ },
+ "framers=3": {
+  "innocents": 480,
+  "diverted": 72,
+  "locked": 0,
+  "recovered": 38,
+  "recovery": 0.5278,
+  "interrupted": 72,
+  "mean_stuck": 348.3,
+  "queue_full_offers": 0,
+  "framing_attempts": 2880
+ }
+}

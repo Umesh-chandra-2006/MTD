@@ -115,7 +115,7 @@ def make_funnel(key, upstreams, params, ledger=None, active=True, epoch=1, peer=
             app["epoch"], app["active"] = d["epoch"], True
             for t in ("prod", "decoy", "lawyer"):               # tell every upstream, so the old funnel is shut out at once
                 if t in app["up"]:
-                    await call(t, Req("GET", "/help"))
+                    await call(t, Req("RPC", "/close", body={"session": ""}) if t == "lawyer" else Req("GET", "/help"))
         elif what == "sync":
             if app["active"] or d["epoch"] < app["epoch"]:
                 return web.Response(status=409, text="old epoch")

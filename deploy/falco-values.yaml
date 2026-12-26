@@ -18,9 +18,15 @@ customRules:
   mtd.yaml: |-
     - list: mtd_programs
       items: [python, python3, python3.12]
+    # kind runs its own helper scripts while a container starts. They descend from the container runtime. Anything an
+    # intruder starts descends from the pod's Python process, so copying a helper's name does not help.
+    - macro: mtd_kind_start_helper
+      condition: >
+        (proc.name = "mount-product-f" or proc.aname = "mount-product-f")
+        and not proc.aname in (mtd_programs)
     - rule: Unexpected program in an MTD pod
       desc: Workload pods run Python and nothing else.
-      condition: evt.type in (execve, execveat) and k8s.ns.name = mtd and not proc.name in (mtd_programs) and not proc.name startswith runc
+      condition: evt.type in (execve, execveat) and k8s.ns.name = mtd and not proc.name in (mtd_programs) and not proc.name startswith runc and not mtd_kind_start_helper
       output: "Unexpected program (pod=%k8s.pod.name command=%proc.cmdline)"
       priority: CRITICAL
       tags: [mtd]

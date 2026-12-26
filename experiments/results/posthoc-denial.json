@@ -2,7 +2,28 @@
  "note": "exploratory, tuning traffic, chosen after seeing test results",
  "rows": [
   {
+   "arm": "E1",
+   "patient_T2": false,
+   "denied_ttl": 120.0,
+   "T2": 60,
+   "T2_reached_goal": 26,
+   "innocents_diverted": 351,
+   "innocent_mean_stuck": 248.9,
+   "recovery": 0.0
+  },
+  {
+   "arm": "E1",
+   "patient_T2": false,
+   "denied_ttl": 900.0,
+   "T2": 60,
+   "T2_reached_goal": 16,
+   "innocents_diverted": 351,
+   "innocent_mean_stuck": 558.8,
+   "recovery": 0.0
+  },
+  {
    "arm": "E2",
+   "patient_T2": false,
    "denied_ttl": 120.0,
    "T2": 60,
    "T2_reached_goal": 16,
@@ -12,6 +33,7 @@
   },
   {
    "arm": "E5",
+   "patient_T2": false,
    "denied_ttl": 120.0,
    "T2": 60,
    "T2_reached_goal": 16,
@@ -21,6 +43,7 @@
   },
   {
    "arm": "E5",
+   "patient_T2": false,
    "denied_ttl": 900.0,
    "T2": 60,
    "T2_reached_goal": 16,
@@ -30,6 +53,7 @@
   },
   {
    "arm": "E6",
+   "patient_T2": false,
    "denied_ttl": 120.0,
    "T2": 60,
    "T2_reached_goal": 17,
@@ -39,6 +63,77 @@
   },
   {
    "arm": "E6",
+   "patient_T2": false,
+   "denied_ttl": 900.0,
+   "T2": 60,
+   "T2_reached_goal": 16,
+   "innocents_diverted": 352,
+   "innocent_mean_stuck": 290.6,
+   "recovery": 0.6477
+  },
+  {
+   "arm": "E1",
+   "patient_T2": true,
+   "denied_ttl": 120.0,
+   "T2": 60,
+   "T2_reached_goal": 58,
+   "innocents_diverted": 351,
+   "innocent_mean_stuck": 248.9,
+   "recovery": 0.0
+  },
+  {
+   "arm": "E1",
+   "patient_T2": true,
+   "denied_ttl": 900.0,
+   "T2": 60,
+   "T2_reached_goal": 16,
+   "innocents_diverted": 351,
+   "innocent_mean_stuck": 558.8,
+   "recovery": 0.0
+  },
+  {
+   "arm": "E2",
+   "patient_T2": true,
+   "denied_ttl": 120.0,
+   "T2": 60,
+   "T2_reached_goal": 16,
+   "innocents_diverted": 350,
+   "innocent_mean_stuck": 558.5,
+   "recovery": 0.0
+  },
+  {
+   "arm": "E5",
+   "patient_T2": true,
+   "denied_ttl": 120.0,
+   "T2": 60,
+   "T2_reached_goal": 60,
+   "innocents_diverted": 353,
+   "innocent_mean_stuck": 200.1,
+   "recovery": 0.6799
+  },
+  {
+   "arm": "E5",
+   "patient_T2": true,
+   "denied_ttl": 900.0,
+   "T2": 60,
+   "T2_reached_goal": 16,
+   "innocents_diverted": 353,
+   "innocent_mean_stuck": 290.0,
+   "recovery": 0.6771
+  },
+  {
+   "arm": "E6",
+   "patient_T2": true,
+   "denied_ttl": 120.0,
+   "T2": 60,
+   "T2_reached_goal": 59,
+   "innocents_diverted": 353,
+   "innocent_mean_stuck": 177.2,
+   "recovery": 0.6487
+  },
+  {
+   "arm": "E6",
+   "patient_T2": true,
    "denied_ttl": 900.0,
    "T2": 60,
    "T2_reached_goal": 16,

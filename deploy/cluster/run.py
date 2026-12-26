@@ -124,6 +124,14 @@ def main():
     OUT["breach_to_move_seconds"] = took
     check("the breached pod is gone", until(lambda: bad not in sh("kubectl", "-n", "mtd", "get", "pods", "-o", "name"), 60))
 
+    # An intruder that copies the name of a start helper must still be noticed.
+    bad = ctl("state")["active"]
+    n = len(alarms())
+    fake = "import subprocess,os; subprocess.run(['mount-product-f', '/'], executable='/bin/ls')"
+    sh("kubectl", "-n", "mtd", "exec", bad, "--", "python", "-c", fake, ok=False)
+    time.sleep(6)
+    check("copying a helper's name does not hide an intruder", bad in {a["k8s.pod.name"] for a in alarms()[n:]}, alarms()[n:][:4])
+
     # Failover under load.
     old = active()[0]
     p = client_bg("load", "load", 20, 40)

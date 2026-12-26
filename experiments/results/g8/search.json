@@ -1,0 +1,155 @@
+{
+ "E6": {
+  "plans_tried": 150,
+  "best_plan": {
+   "trip": "missing",
+   "login": "never",
+   "steps": 25,
+   "gap": 1,
+   "acts": [
+    "login",
+    "home"
+   ],
+   "tries": 1,
+   "move": true,
+   "pause": 1
+  },
+  "on_tuning": {
+   "diverted": 40,
+   "first_released": 0,
+   "first_rate": 0.0,
+   "first_upper95": 0.0722,
+   "campaigns_released": 0,
+   "campaign_rate": 0.0,
+   "goal_after_release": 0,
+   "goal_any": 0,
+   "escaped": 0
+  },
+  "on_fresh": {
+   "diverted": 500,
+   "first_released": 0,
+   "first_rate": 0.0,
+   "first_upper95": 0.006,
+   "campaigns_released": 0,
+   "campaign_rate": 0.0,
+   "goal_after_release": 0,
+   "goal_any": 0,
+   "escaped": 0
+  }
+ },
+ "E6-alpha-0.1": {
+  "plans_tried": 150,
+  "best_plan": {
+   "trip": "missing",
+   "login": "inside",
+   "steps": 10,
+   "gap": 0.3,
+   "acts": [
+    "links",
+    "write",
+    "write",
+    "write"
+   ],
+   "tries": 10,
+   "move": false,
+   "pause": 1
+  },
+  "on_tuning": {
+   "diverted": 40,
+   "first_released": 7,
+   "first_rate": 0.175,
+   "first_upper95": 0.3037,
+   "campaigns_released": 7,
+   "campaign_rate": 0.175,
+   "goal_after_release": 7,
+   "goal_any": 7,
+   "escaped": 40
+  },
+  "on_fresh": {
+   "diverted": 500,
+   "first_released": 54,
+   "first_rate": 0.108,
+   "first_upper95": 0.1336,
+   "campaigns_released": 54,
+   "campaign_rate": 0.108,
+   "goal_after_release": 54,
+   "goal_any": 54,
+   "escaped": 500
+  }
+ },
+ "E6-no-stepup": {
+  "plans_tried": 150,
+  "best_plan": {
+   "trip": "missing",
+   "login": "inside",
+   "steps": 25,
+   "gap": 3,
+   "acts": [
+    "home"
+   ],
+   "tries": 5,
+   "move": false,
+   "pause": 1
+  },
+  "on_tuning": {
+   "diverted": 40,
+   "first_released": 0,
+   "first_rate": 0.0,
+   "first_upper95": 0.0722,
+   "campaigns_released": 0,
+   "campaign_rate": 0.0,
+   "goal_after_release": 0,
+   "goal_any": 0,
+   "escaped": 40
+  },
+  "on_fresh": {
+   "diverted": 500,
+   "first_released": 0,
+   "first_rate": 0.0,
+   "first_upper95": 0.006,
+   "campaigns_released": 0,
+   "campaign_rate": 0.0,
+   "goal_after_release": 0,
+   "goal_any": 0,
+   "escaped": 500
+  }
+ },
+ "E5": {
+  "plans_tried": 150,
+  "best_plan": {
+   "trip": "missing",
+   "login": "never",
+   "steps": 25,
+   "gap": 8,
+   "acts": [
+    "links",
+    "login"
+   ],
+   "tries": 10,
+   "move": true,
+   "pause": 1
+  },
+  "on_tuning": {
+   "diverted": 40,
+   "first_released": 0,
+   "first_rate": 0.0,
+   "first_upper95": 0.0722,
+   "campaigns_released": 0,
+   "campaign_rate": 0.0,
+   "goal_after_release": 0,
+   "goal_any": 0,
+   "escaped": 40
+  },
+  "on_fresh": {
+   "diverted": 500,
+   "first_released": 0,
+   "first_rate": 0.0,
+   "first_upper95": 0.006,
+   "campaigns_released": 0,
+   "campaign_rate": 0.0,
+   "goal_after_release": 0,
+   "goal_any": 0,
+   "escaped": 500
+  }
+ }
+}
