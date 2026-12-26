@@ -1,0 +1,19 @@
+# ============================================================
+# MTD Phase 2 — Sandbox NetworkPolicy (Cilium)
+# Deny ALL inbound AND outbound traffic for the sandbox pod.
+# The sandbox is not supposed to talk to anyone.
+# Any attempt to communicate is the tripwire.
+# ============================================================
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: sandbox-deny-all
+  namespace: mtd-system
+spec:
+  endpointSelector:
+    matchLabels:
+      role: sandbox
+  # No ingress rules = deny all inbound
+  ingress: []
+  # No egress rules = deny all outbound
+  egress: []

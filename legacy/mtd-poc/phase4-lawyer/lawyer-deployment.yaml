@@ -1,0 +1,54 @@
+# ============================================================
+# MTD Phase 4 — Lawyer Deployment
+# ============================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mtd-lawyer
+  namespace: mtd-system
+  labels:
+    app: mtd-lawyer
+    role: lawyer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mtd-lawyer
+  template:
+    metadata:
+      labels:
+        app: mtd-lawyer
+        role: lawyer
+    spec:
+      containers:
+        - name: lawyer
+          image: mtd/lawyer:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 6060
+          env:
+            - name: LAWYER_PORT
+              value: "6060"
+          resources:
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 6060
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mtd-lawyer
+  namespace: mtd-system
+spec:
+  selector:
+    app: mtd-lawyer
+  ports:
+    - port: 6060
+      targetPort: 6060
+  type: ClusterIP

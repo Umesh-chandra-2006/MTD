@@ -1,0 +1,125 @@
+# ============================================================
+# MTD Phase 5 — Funnel Active + Passive Deployments
+# ============================================================
+
+# ── Active Funnel ──────────────────────────────────────────
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mtd-funnel-active
+  namespace: mtd-system
+  labels:
+    app: mtd-funnel
+    role: funnel-active
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mtd-funnel
+      role: funnel-active
+  template:
+    metadata:
+      labels:
+        app: mtd-funnel
+        role: funnel-active
+    spec:
+      containers:
+        - name: funnel
+          image: mtd/funnel:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 9090   # TCP proxy
+            - containerPort: 10090  # Control API (9090 + 1000)
+          env:
+            - name: FUNNEL_PORT
+              value: "9090"
+            - name: FUNNEL_ROLE
+              value: "active"
+            - name: PASSIVE_FUNNEL_URL
+              value: "http://mtd-funnel-passive:10090"
+            - name: ACTIVE_BACKEND_HOST
+              value: "mtd-firewall"
+            - name: ACTIVE_BACKEND_PORT
+              value: "8888"
+          resources:
+            limits:
+              cpu: "300m"
+              memory: "128Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mtd-funnel
+  namespace: mtd-system
+spec:
+  selector:
+    app: mtd-funnel
+    role: funnel-active
+  ports:
+    - name: proxy
+      port: 9090
+      targetPort: 9090
+    - name: control
+      port: 10090
+      targetPort: 10090
+  type: ClusterIP
+---
+# ── Passive Funnel ─────────────────────────────────────────
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mtd-funnel-passive
+  namespace: mtd-system
+  labels:
+    app: mtd-funnel
+    role: funnel-passive
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mtd-funnel
+      role: funnel-passive
+  template:
+    metadata:
+      labels:
+        app: mtd-funnel
+        role: funnel-passive
+    spec:
+      containers:
+        - name: funnel
+          image: mtd/funnel:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 9090
+            - containerPort: 10090
+          env:
+            - name: FUNNEL_PORT
+              value: "9090"
+            - name: FUNNEL_ROLE
+              value: "passive"
+            - name: ACTIVE_BACKEND_HOST
+              value: "mtd-firewall"
+            - name: ACTIVE_BACKEND_PORT
+              value: "8888"
+          resources:
+            limits:
+              cpu: "300m"
+              memory: "128Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mtd-funnel-passive
+  namespace: mtd-system
+spec:
+  selector:
+    app: mtd-funnel
+    role: funnel-passive
+  ports:
+    - name: proxy
+      port: 9090
+      targetPort: 9090
+    - name: control
+      port: 10090
+      targetPort: 10090
+  type: ClusterIP
