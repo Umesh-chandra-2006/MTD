@@ -9,7 +9,7 @@ no other branches with content.
 | G0 task | Status |
 |---|---|
 | Read the five arXiv papers in full | Done |
-| Search for prior work on releasing wrongly diverted users | Done, except four sources that could not be opened (section 3) |
+| Search for prior work on releasing wrongly diverted users | Done; the 2000 isolation journal paper itself was not found (section 3) |
 | Re-run the checks in SPEC.md section 2 | **Not done**: no SPEC.md |
 | List the spec's weakest assumptions | **Not done**: no SPEC.md |
 | Ways to abuse the lawyer | Provisional questions only (section 5) |
@@ -20,19 +20,31 @@ releases users who were wrongly diverted to a decoy.*
 
 ## 1. Is the claim still new?
 
-**Not in its broad form.** "We are the first to let a wrongly diverted user back" should not
-be claimed. Two lines of earlier work already state it:
+**Not in its broad form.** Releasing a wrongly diverted user, and even merging their work back,
+has been published since about 2000. Do not claim to be first at either. Earlier work:
 
-- **2402.09191** (2024) says its controller could return a connection to the original server
-  if the suspicion was a false positive, and presents this as missing from earlier work.
-- **Intrusion confinement by isolation** (Liu, Jajodia, McCollum, about 1998-2000), going by
-  its abstract and project page as returned by search, isolates suspicious database users and
-  merges most or all of their work back if they prove innocent. I have not read the paper.
+- **DAIS** (Liu, 2001), implementing Liu, Jajodia and McCollum (2000): suspicious database
+  users work on isolated versions. If "proved innocent", their updates are merged back, with
+  conflict detection and resolution. This is a full design for release *and* reconciliation.
+- **Shadow Honeypots** (2005): misclassified legitimate requests are handled correctly and
+  "transparently to the end user"; state changes from attacks are rolled back.
+- **SunDEW** (2020): offers locking the account and forcing a password change as
+  "a remediation for the possible false positives" sent to the clone.
+- **2402.09191** (2024): says the controller could return a false-positive connection.
 
-**A narrower claim may still be open.** In the papers I read, nobody specifies *how* release
-is decided, bounds its error rate, measures it, or tests it against an attacker who is trying
-to be released. My searches found no such work either, but a search cannot prove absence, and
-the unread isolation papers are where it would most likely be.
+**A narrower claim may still be open: the release decision itself.** In what I read:
+
+- DAIS takes innocence as an input. Its Intrusion Detector "tells" the system that a user is
+  innocent. DAIS gives no release rule or error bound, says that its own security "is not
+  addressed in the prototype design", and notes that attacks on it could let malicious users
+  stay at large.
+- Shadow Honeypots judges single requests by detecting memory violations and shares state with
+  production. It does not judge a client's behaviour over time in an isolated copy.
+- SunDEW and 2402.09191 describe release but do not evaluate it.
+- 2611.07611 has no release at all.
+
+I found no work that specifies a release rule, bounds wrongful release, and tests it against
+an attacker who is trying to be released. A search cannot prove absence.
 
 Candidate wording, to check against the spec: *an evaluated release decision for clients
 diverted to a shadow application, with a stated wrongful-release bound, tested against an
@@ -92,15 +104,26 @@ part of the appendix feature table.
 
 ## 3. Other prior work
 
-**Could not be opened** (hosts blocked by this session's network). What follows is from search
-summaries only and must be checked before anything is claimed:
+Opened and searched for release, false positives and state handling. I read the matching
+passages, **not the full papers**. "DAIS" quotes come from the design PDF on the authors' site.
 
-| Work | Why it matters | What the summary says |
-|---|---|---|
-| Liu, Jajodia, McCollum, intrusion confinement by isolation (`s2.ist.psu.edu`) | **Biggest threat to novelty** | Suspects get a separate database version; if cleared, most or all results merge back; conflicts are detected and resolved |
-| Anagnostakis et al., Shadow Honeypots, USENIX Security 2005 | False positives handled by design | A shadow processes flagged requests; legitimate ones still succeed; state changes from attacks are discarded |
-| Araujo et al., honey-patches, 2014 | Session moved to a decoy | Nothing found on return |
-| Sahin et al., SunDEW, 2020 | Web-app deception | Nothing found on return |
+| Work | Release? | Decision rule | State |
+|---|---|---|---|
+| DAIS (Liu, 2001) | Yes | External detector declares innocence | Merged; conflicting work backed out |
+| Shadow Honeypots (USENIX Security 2005) | Per request | Shadow sees no memory violation | Shared; rolled back on attack; remote back-end changes not handled |
+| SunDEW (2020) | Suggested only | Password change by the real user | Clone uses a separate database |
+| Honey-patching (Araujo et al., draft chapter) | No return path found | Not applicable | Session forked, secrets redacted |
+
+Other points that affect our design:
+- SunDEW's prototype tracked diverted attackers by session cookie. An attacker who modified or
+  deleted the cookie could escape the clone.
+- SunDEW warns that one account may have a real user and an attacker active in parallel, so the
+  account alone is a poor unit for diversion or release.
+- DAIS may discard some of an innocent user's work when it conflicts with production.
+
+**Still unread:** Liu, Jajodia and McCollum, *Journal of Computer Security* 8(4), 2000. It is
+the source of the DAIS algorithm and includes a probabilistic analysis. **Read it before any
+novelty claim is published**, because it may contain a decision threshold.
 
 **Keyword-checked, not read in full:** AgentSnare (2607.26998v5), AgentTrap (2610.02869v1),
 Rouxii (2609.26555v1), Honeyquest for LLMs (2606.21037v3), Optional Traps (2611.19295v1). The
@@ -141,7 +164,8 @@ questions to test against the spec, **not findings about it**.
 To be confirmed once the spec can be read:
 
 1. Replace any "first to release" claim with the narrower one in section 1.
-2. Cite 2402.09191 and the isolation work as prior art, and 2611.07611 as the motivation.
+2. Cite DAIS and the 2000 isolation paper, Shadow Honeypots, SunDEW and 2402.09191 as prior
+   art, and 2611.07611 as the motivation.
 3. Evaluate against an adaptive attacker who knows the release rule.
 4. Compare with simple baselines: never release, release after a timeout, step-up
    authentication, and plain blocking.
@@ -153,7 +177,7 @@ To be confirmed once the spec can be read:
 ## 7. What is needed
 
 1. **Push `CLAUDE.md`, `SPEC.md`, `docs/` and `legacy/`.** Note that this repository is public.
-2. Access to `s2.ist.psu.edu`, `www.usenix.org`, `www.ndss-symposium.org` and
-   `personal.utdallas.edu`, or PDFs of the four works in section 3.
+2. If you have library access, the 2000 *Journal of Computer Security* paper above
+   (DOI 10.3233/JCS-2000-8402).
 
 G0 can then be finished: section 2 checks, the real spec challenge and final proposed changes.
