@@ -28,11 +28,13 @@ The mechanism is old. Jajodia, Liu and McCollum isolated suspicious database use
 We contribute: (1) a release rule for diverted web sessions that uses evidence gathered after diversion; (2) a measurement of how many innocent users it recovers, how fast, and how many attackers it wrongly releases, including attackers who know the rule; (3) a comparison with four simpler rules; and (4) a negative result: we could not measure any advantage over the simplest safe rule, a step-up check. We found no earlier measurement of this decision, but our search had limits (Section~\ref{sec:limits}), so this is a statement about our search and not about the literature.
 
 \section{Related Work}
-\textbf{Isolation in databases.} Beyond the origin papers, Fayad et al.\ sort data by sensitivity and leave innocence to the detector \cite{fayad99}. DAIS is an Oracle design in which the detector tells the system that a user is innocent \cite{dais01}. An adaptive design by Luenam and Liu defines measures that resemble ours, such as a false alarm rate and isolation time, and leaves evaluation to future work \cite{aitdb}. ITDB is a working prototype whose tests assume that no user is isolated \cite{itdb}. SQRM assumes accurate and prompt detection \cite{sqrm}. Falahiazar et al.\ describe a time limit after which an unproven suspect is declared innocent \cite{falah14}. That is our timeout arm. Two thresholds, suspicious and malicious, appear in the 2000 paper.
+\textbf{Isolation in databases.} The 1998 paper lets the intrusion detector or an administrator determine innocence, states no rule for it, and reports no experiments. It has a suspicion factor, but uses it to choose whose work to undo after a conflict, not whom to release. Fayad et al.\ sort data by sensitivity and leave innocence to the detector \cite{fayad99}. DAIS is an Oracle design in which the detector tells the system that a user is innocent \cite{dais01}. An adaptive design by Luenam and Liu defines measures that resemble ours, such as a false alarm rate and isolation time, and leaves evaluation to future work \cite{aitdb}. ITDB is a working prototype whose tests assume that no user is isolated \cite{itdb}. SQRM assumes accurate and prompt detection \cite{sqrm}. Falahiazar et al.\ describe a time limit after which an unproven suspect is declared innocent \cite{falah14}. That is our timeout arm. Two thresholds, suspicious and malicious, appear in the 2000 paper.
 
-The 2000 paper also argues against separate lookalike systems, because they waste resources and make no provision for merging. Our decoy is such a system with a journal added. We accept the cost, because their one-way isolation lets a suspect read live production data, which is not acceptable when theft is the threat. Their merge preserves more work than ours.
+Both origin papers argue against separate lookalike systems, because they consume resources and make no provision for merging. Our decoy is such a system with a journal added. We accept the cost, because their one-way isolation lets a suspect read live production data, which is not acceptable when theft is the threat. Their merge preserves more work than ours.
 
 \textbf{Decoys for web and network.} Shadow honeypots judge single requests and roll back attacks \cite{shadow}. SunDEW follows attackers by cookie, so deleting the cookie escapes the decoy \cite{sundew}. L\'opez et al.\ move live TCP connections to a clone and say that a connection could be returned, without a rule for innocence or a measurement \cite{tcpstealth}. Koney deploys traps in Kubernetes \cite{koney}. ADLAH escalates sources to honeypots and reports no quantitative results \cite{adlah}. Recent agents detect honeypots \cite{rouxii}, which makes an attacker who plays innocent realistic.
+
+\textbf{Step-up checks.} Asking for more proof when a login looks risky is known as risk-based authentication. It has been observed at large online services \cite{rbawild} and evaluated on login data from a large service, where asking legitimate users more often is the price of stopping better informed attackers \cite{rbalarge}. That work decides at login. We ask whether evidence from a decoy can replace or reduce the same check after diversion, so it supplies our strongest simple rival, arm E5.
 
 \section{System}
 The system protects a small shop with login, a data interface and state-changing actions. Its parts are known engineering that make the test realistic: a reverse proxy pair with failover, a scorer, a decoy, rotating application instances, and an unadvertised tripwire address.
@@ -63,7 +65,7 @@ Attackers know at once when they are diverted or released, which is the worst ca
 
 \textbf{Cluster.} Real processes on a kind Kubernetes cluster in GitHub Actions, with network policies and Falco, in \R{cluster.repeats} repeats. It is the only source for latency, rotation and failover.
 
-\textbf{Measures.} \emph{Recovery} is the share of diverted innocents released who then reach production. \emph{Interruption} is the share asked for a step-up. \emph{Time stuck} counts seconds without production after diversion, within a fixed visit of ten minutes. \emph{Wrongful release} is the share of independent attackers whose first diverted session is released, with an exact one-sided 95\% bound \cite{cp}. Attacker types are never pooled. Other intervals resample whole seeds, and comparisons of arms are paired by seed, with Holm's correction \cite{holm}.
+\textbf{Measures.} \emph{Recovery} is the share of diverted innocents released who then reach production. \emph{Interruption} is the share asked for a step-up. \emph{Time stuck} counts seconds without production after diversion, within a fixed visit of ten minutes. \emph{Wrongful release} is the share of independent attackers whose first diverted session is released, with an exact one-sided 95\% bound \cite{cp}. Attacker types are never pooled. Other intervals are 95\% intervals from resampling whole seeds and are not corrected for multiple comparisons. The tests of H3 are paired by seed, with Holm's correction \cite{holm}.
 
 \textbf{Hypotheses.} H1: E6 cuts time stuck by at least half compared with E2. H2: wrongful release in E6 is at most 2\%, by the upper bound, for T4 and for T8. H3: at the same wrongful release rate, E6 recovers more innocents than E3, E4 and E5. H4: rotation breaks at most 1\% of active sessions.
 
@@ -77,13 +79,15 @@ Arm & Recovery & Interruption & Time stuck & T4 released & T8 released & T4r rel
 \end{tabular}
 \end{table*}
 
-\textbf{Diversion.} The scorer diverted \R{E6.diverted} of \R{E6.innocents} innocent visits (\R{E6.wrongful_diversion}\%, interval \R{E6.wrongful_diversion.ci}). This is high, and it depends on our mix of awkward users: no plain shopper was diverted (\R{E6.kind.shopper.diverted} of \R{E6.kind.shopper.n}), while every price script was (\R{E6.kind.price_script.diverted} of \R{E6.kind.price_script.n}).
+\textbf{Diversion.} The scorer diverted \R{E6.diverted} of \R{E6.innocents} innocent visits (\R{E6.wrongful_diversion}\%, interval \R{E6.wrongful_diversion.ci}). This is high, and it depends on our mix of awkward users: no plain shopper was diverted (\R{E6.kind.shopper.diverted} of \R{E6.kind.shopper.n}), while every price script was (\R{E6.kind.price_script.diverted} of \R{E6.kind.price_script.n}). Price scripts are therefore \R{scripts.share}\% of all diverted innocents and weigh heavily on every recovery rate below.
 
 \textbf{H1 is \R{H1}.} E6 cut time stuck by \R{H1.reduction}\% compared with E2, not by half (Table~\ref{tab:main}). E3, E5 and E6 are within a few seconds of each other.
 
 \textbf{H2 is \R{H2}.} E6 released \R{E6.T4.released} of \R{E6.T4.n} T4 attackers and \R{E6.T8.released} of \R{E6.T8.n} T8 attackers, with an upper bound of \R{E6.T4.upper}\% for each. This must be read with T4r: E6 released \R{E6.T4r.released} of \R{E6.T4r.n}, and \R{E6.T4r.goalafter} of them then reached an attack goal in production. E5 did the same. An attacker who can open an account defeats every rule here that releases people at all.
 
-\textbf{H3 is \R{H3}.} Against E5, the main comparison, the difference in recovery was \R{H3.E5.diff} points (interval \R{H3.E5.ci}, corrected $p=\R{H3.E5.p}$). Both rules asked every diverted innocent user for a code, so the lawyer did not save interruptions either, and its median time to release was longer, \R{E6.ttr50} against \R{E5.ttr50} seconds. E3 recovered more people than E6 (\R{H3.E3.diff} points for E6), and released every T4 attacker. E4 did not differ clearly from E6 in recovery (\R{H3.E4.diff} points, interval \R{H3.E4.ci}) and released \R{E4.T4}\% of T4 attackers.
+\textbf{H3 is \R{H3}.} Against E5, the main comparison, the difference in recovery was \R{H3.E5.diff} points (interval \R{H3.E5.ci}, corrected $p=\R{H3.E5.p}$). Both rules asked every diverted innocent user for a code, so the lawyer did not save interruptions either. The interval leaves room for an advantage of at most about \R{H3.E5.hi} points. The lawyer's median time to release was also longer, \R{E6.ttr50} against \R{E5.ttr50} seconds. E3 recovered more people than E6 (\R{H3.E3.diff} points for E6), and released every T4 attacker. E4 did not differ clearly from E6 in recovery (\R{H3.E4.diff} points, interval \R{H3.E4.ci}) and released \R{E4.T4}\% of T4 attackers.
+
+\textbf{Without the scripts.} In a breakdown made after seeing the results, E6 recovered \R{E6.people.recovered} of \R{E6.people.diverted} diverted innocents other than price scripts (\R{E6.people.rate}\%) and E5 \R{E5.people.recovered} of \R{E5.people.diverted} (\R{E5.people.rate}\%). The recovery rates are higher, and the comparison between the two rules looks the same. We did not test it.
 
 \begin{figure}[t]\centering
 \begin{tikzpicture}\begin{axis}[width=\columnwidth,height=5.6cm,xmin=-4,xmax=106,ymin=0,ymax=105,
@@ -109,6 +113,8 @@ Variant & Recov. & Stuck & T4 & T8 & T4r\\ \midrule
 
 \textbf{What the evidence adds.} Table~\ref{tab:abl} removes one kind of evidence at a time. Without behaviour or without bait, the outcome is the same to the digit. Without the step-up, nobody is released. At its frozen setting the lawyer is a step-up check with extra waiting.
 
+The tuned weights show one reason. On tuning traffic, five or more ordinary requests in the decoy were \R{lik.task_many} times as likely for an attacker as for an innocent user, so steady good behaviour counted against a session. Attackers who know the rule behave better than the innocent users, whose odd habits are what got them diverted.
+
 \begin{table}[t]
 \caption{Attackers in the mixed crowd who reached at least one goal in production, out of 60 for each type, at any time, including before diversion.}
 \label{tab:goals}\centering
@@ -117,6 +123,8 @@ Type & E0 & E1 & E2 & E3 & E4 & E5 & E6\\ \midrule
 \rows{tab_goals}\bottomrule
 \end{tabular}
 \end{table}
+
+\textbf{Account thieves.} The zeros for T8 in Table~\ref{tab:goals} must not be read as safety. Our thief tries its transfer only after a release, so it cannot reach a goal in E0, E1 or E2 by construction. In E3 thieves were released (Table~\ref{tab:main}), and the transfer was then stopped by the fresh login that probation demands, not by the release rule. What a thief reads in the victim's account is not counted as a goal.
 
 \textbf{Release rules can help other attackers.} Table~\ref{tab:goals} shows that more exploiters (T2) reached a goal under E6 (\R{E6.crowd.T2.goal} of \R{E6.crowd.T2.n}) than when diverted for good (\R{E2.crowd.T2.goal}). They were not released. They were denied, the denial expired, and they tried again. We examined this after seeing the result, on tuning traffic only, so it is exploratory. With an exploiter who keeps trying, \R{post.E6.patient.120.goal} of \R{post.E6.patient.120.n} reached a goal when denials last 120 seconds and \R{post.E6.patient.900.goal} when they last 900. The longer denial raised the mean time innocent users were stuck from \R{post.E6.patient.120.stuck} to \R{post.E6.patient.900.stuck} seconds. We had chosen 120 seconds on tuning traffic with a less patient exploiter. We leave the frozen value in place and report it as a weakness.
 
@@ -152,7 +160,9 @@ All \R{cluster.checks} checks passed in all \R{cluster.repeats} repeats. Scripte
 \section{Limits}\label{sec:limits}
 Users and attackers were scripted by the team that built the defence. Results cover only the attackers tested. The application is one small shop, not production traffic, and the evidence weights will not transfer without new tuning. Our 2\% limit selected a strict lawyer, and that pushed it towards depending on the step-up. Better evidence might change the result. Tests of a difference that find none do not show that two rules are equal. Falco has known bypasses. Diverting real people to decoys raises questions of consent and privacy, and a real trial would need review.
 
-We used web searches, not a citation database. We know the 1998 paper from its abstract and from later papers, and we have not read the 2006 journal version of DAIS \cite{dais06}, which may test the decision we study. Our statement about earlier work is provisional until then.
+Recovery rates depend on our mix of users, above all on the share of scripts. Goals are few and narrow, so attacker success is a lower bound on harm.
+
+We used web searches, not a citation database. We have not read the 2006 journal version of DAIS \cite{dais06}, which may test the decision we study. Our statement about earlier work is provisional until then.
 
 \section{Conclusion}
 We measured the decision that earlier isolation work took as given. On our traffic, an evaluator that watches a session inside the decoy did no better than asking for a second factor. Neither stops an attacker with an account of their own. A timeout helps innocent users most and attackers equally. For designers of decoys, our results favour a plain step-up check, a low rate of wrongful diversion, and long denials for sessions that fail.
@@ -162,21 +172,23 @@ Every number, table and figure is generated from raw results by one command in t
 
 \begin{thebibliography}{99}
 \bibitem{jlm98} S. Jajodia, P. Liu, and C. D. McCollum, ``Application-level isolation to cope with malicious database users,'' in \emph{Proc. 14th Annual Computer Security Applications Conf.}, 1998, pp. 73--82.
-\bibitem{ljm00} P. Liu, S. Jajodia, and C. D. McCollum, ``Intrusion confinement by isolation in information systems,'' \emph{J. Computer Security}, vol. 8, no. 4, 2000.
-\bibitem{fayad99} A. Fayad, S. Jajodia, and C. D. McCollum, ``Application-level isolation using data inconsistency detection,'' in \emph{Proc. Annual Computer Security Applications Conf.}, 1999.
-\bibitem{dais01} P. Liu, ``DAIS: A real-time data attack isolation system for commercial database applications,'' in \emph{Proc. 17th Annual Computer Security Applications Conf.}, 2001.
+\bibitem{ljm00} P. Liu, S. Jajodia, and C. D. McCollum, ``Intrusion confinement by isolation in information systems,'' \emph{J. Computer Security}, vol. 8, no. 4, pp. 243--279, 2000.
+\bibitem{fayad99} A. Fayad, S. Jajodia, and C. D. McCollum, ``Application-level isolation using data inconsistency detection,'' in \emph{Proc. 15th Annual Computer Security Applications Conf.}, 1999, pp. 119--126.
+\bibitem{dais01} P. Liu, ``DAIS: A real-time data attack isolation system for commercial database applications,'' in \emph{Proc. 17th Annual Computer Security Applications Conf.}, 2001, pp. 219--229.
 \bibitem{dais06} P. Liu, H. Wang, and L. Li, ``Real-time data attack isolation for commercial database applications,'' \emph{J. Network and Computer Applications}, vol. 29, no. 4, pp. 294--320, 2006.
-\bibitem{aitdb} P. Luenam and P. Liu, ``The design of an adaptive intrusion tolerant database system,'' 2002.
-\bibitem{itdb} P. Liu, J. Jing, P. Luenam, Y. Wang, L. Li, and S. Ingsriswang, ``The design and implementation of a self-healing database system,'' 2004.
-\bibitem{sqrm} H. Dai, X. Qin, et al., ``SQRM: An effective solution to suspicious users in database,'' in \emph{Proc. DBKDA}, 2011.
+\bibitem{aitdb} P. Luenam and P. Liu, ``The design of an adaptive intrusion tolerant database system,'' in \emph{Foundations of Intrusion Tolerant Systems (OASIS)}, IEEE, 2003, pp. 14--21.
+\bibitem{itdb} P. Liu, J. Jing, P. Luenam, Y. Wang, L. Li, and S. Ingsriswang, ``The design and implementation of a self-healing database system,'' \emph{J. Intelligent Information Systems}, vol. 23, no. 3, pp. 247--269, 2004.
+\bibitem{sqrm} H. Dai, X. Qin, G. Zheng, and Z. Li, ``SQRM: An effective solution to suspicious users in database,'' in \emph{Proc. 3rd Int. Conf. Advances in Databases, Knowledge, and Data Applications (DBKDA)}, 2011, pp. 59--64.
 \bibitem{falah14} Z. Falahiazar, M. Rohani, and A. Falahiazar, ``Controlling the false alarm in an intrusion tolerant database system using significance degrees of data objects,'' \emph{J. Mathematics and Computer Science}, vol. 13, pp. 212--225, 2014.
 \bibitem{gingerbread} S. Roh, S. Ryu, S. Park, and D. Choi, ``A gingerbread house for LLM agents: Source-planned honeypots that lure autonomous attackers into an isolated shadow,'' arXiv:2611.07611, 2026.
-\bibitem{shadow} K. G. Anagnostakis et al., ``Detecting targeted attacks using shadow honeypots,'' in \emph{Proc. USENIX Security Symp.}, 2005.
-\bibitem{sundew} M. Sahin, C. H\'ebert, and A. Santana de Oliveira, ``Lessons learned from SunDEW: A self defense environment for web applications,'' 2020.
+\bibitem{shadow} K. G. Anagnostakis, S. Sidiroglou, P. Akritidis, K. Xinidis, E. Markatos, and A. D. Keromytis, ``Detecting targeted attacks using shadow honeypots,'' in \emph{Proc. 14th USENIX Security Symp.}, 2005, pp. 129--144.
+\bibitem{sundew} M. Sahin, C. H\'ebert, and A. Santana de Oliveira, ``Lessons learned from SunDEW: A self defense environment for web applications,'' in \emph{Proc. Workshop on Measurements, Attacks, and Defenses for the Web (MADWeb)}, 2020, doi:10.14722/madweb.2020.23005.
 \bibitem{tcpstealth} P. Beltr\'an L\'opez, P. Nespoli, and M. Gil P\'erez, ``Cyber deception reactive: TCP stealth redirection to on-demand honeypots,'' arXiv:2402.09191, 2024.
-\bibitem{koney} M. Kahlhofer, M. Golinelli, and S. Rass, ``Koney: A cyber deception orchestration framework for Kubernetes,'' arXiv:2504.02431, 2025.
+\bibitem{koney} M. Kahlhofer, M. Golinelli, and S. Rass, ``Koney: A cyber deception orchestration framework for Kubernetes,'' in \emph{Proc. IEEE European Symp. on Security and Privacy Workshops (EuroS\&PW)}, 2025, doi:10.1109/EuroSPW67616.2025.00084.
 \bibitem{adlah} L. J. M\"oller, ``An adaptive multi-layered honeynet architecture for threat behavior analysis via deep learning,'' arXiv:2512.07827, 2025.
-\bibitem{rouxii} A. Cordeiro, A. M. Mongardini, E. Vasilomanolakis, et al., ``Rouxii: Exploiting honeypots with deception-aware AI pentesters,'' arXiv:2609.26555, 2026.
+\bibitem{rouxii} A. Cordeiro, A. M. Mongardini, and E. Vasilomanolakis, ``Rouxii: Exploiting honeypots with deception-aware AI pentesters,'' arXiv:2609.26555, 2026.
+\bibitem{rbawild} S. Wiefling, L. Lo Iacono, and M. D\"urmuth, ``Is this really you? An empirical study on risk-based authentication applied in the wild,'' in \emph{Proc. IFIP Int. Conf. ICT Systems Security and Privacy Protection (SEC)}, 2019, pp. 134--148.
+\bibitem{rbalarge} S. Wiefling, P. R. J\o rgensen, S. Thunem, and L. Lo Iacono, ``Pump up password security! Evaluating and enhancing risk-based authentication on a real-world large-scale online service,'' \emph{ACM Trans. Privacy and Security}, vol. 26, no. 1, art. 6, 2023.
 \bibitem{wald} A. Wald, ``Sequential tests of statistical hypotheses,'' \emph{Ann. Math. Statist.}, vol. 16, no. 2, pp. 117--186, 1945.
 \bibitem{cp} C. J. Clopper and E. S. Pearson, ``The use of confidence or fiducial limits illustrated in the case of the binomial,'' \emph{Biometrika}, vol. 26, no. 4, pp. 404--413, 1934.
 \bibitem{holm} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol. 6, no. 2, pp. 65--70, 1979.

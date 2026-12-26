@@ -2,6 +2,11 @@
 
 Date: 2026-12-26 (UTC). Replaces the earlier partial version. SPEC.md has not been edited.
 
+**Update, 26 Dec 2026, later the same day.** The 1998 paper has now been read in full (11 pages, from the author's
+Penn State page, `s2.ist.psu.edu/paper/acsac98.ps`). It gives no rule for deciding innocence and has no experiments,
+so the proposed claim still stands. The 2006 DAIS article is still unread: no free copy was found. The claim stays
+provisional.
+
 ## 1. The answer
 
 **The idea is not new. The test of it may be.**
@@ -114,7 +119,7 @@ must not present ours as better at merging. Two gaps in ours should be fixed:
 
 | Work | Read? | What it adds | Release decision tested? |
 |---|---|---|---|
-| Jajodia, Liu, McCollum, ACSAC 1998 | **Official abstract only**; the full text was not found | The origin: isolation for database users, conflict resolution, less loss for incidents "later deemed innocent". The 2000 paper says this version used complete isolation (p. 33) | Unknown. The abstract mentions example applications, not experiments |
+| Jajodia, Liu, McCollum, ACSAC 1998 | Full | The origin: isolation for database users, merging, less loss for incidents "later deemed innocent". It assumes complete isolation (p. 4). It already argues against fishbowling (p. 2) and mentions someone "intentionally spoofing" a user (p. 2). Its "suspicion factor", from 0 to 1, chooses whose work to undo in a conflict (p. 7), not whom to release | **No.** The detector or an administrator decides, no rule is given, and there are no experiments, only three imagined applications (p. 10) |
 | Fayad, Jajodia, McCollum, ACSAC 1999 | Full | Sorts data by sensitivity and blocks suspects from critical items. The detector decides innocence; an administrator resolves conflicts | No experiments |
 | DAIS, Liu, 2001 design paper | Full | An Oracle design. The detector "tells" the system a user is innocent. Trusted work is never undone. Notes that longer observation, "collecting and investigating more proofs", improves accuracy | No. Says its own security "is not addressed" and that attacks could let malicious users "stay at large" |
 | DAIS, Liu, Wang, Li, *JNCA* 29(4), 2006 | **Not opened** | Journal version | **Unknown; must be checked** |
@@ -312,9 +317,9 @@ already says we would report that. It would still answer the question, but as a 
 3. **Two papers, if your library has them:**
    - **Most important:** Liu, Wang, Li, "Real-time data attack isolation for commercial database
      applications", *JNCA* 29(4), 294 to 320, 2006, doi:10.1016/j.jnca.2005.03.001.
-   - Jajodia, Liu, McCollum, ACSAC 1998, pages 73 to 82.
+   - Jajodia, Liu, McCollum, ACSAC 1998, pages 73 to 82. **Done, read in full.**
 
-   G1 can start without them. The novelty wording in the paper cannot be final without them.
+   The novelty wording in the paper cannot be final without the 2006 article.
 
 **Limits of this review.** I used web searches, not a citation database, so I have not seen a full
 list of papers citing the 1998 and 2000 work. Also unread: Falahiazar and Rohani 2010 and

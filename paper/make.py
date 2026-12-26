@@ -37,6 +37,15 @@ def simulation(s):
     for r in ("E3", "E4", "E5"):
         x = h["H3"][r]
         num[f"H3.{r}.diff"], num[f"H3.{r}.ci"], num[f"H3.{r}.p"] = f"{100 * x['recovery']['difference']:+.1f}", interval(x["recovery"]), f"{x['p_holm']:.3f}"
+    num["H3.E5.hi"] = pct(h["H3"]["E5"]["recovery"]["ci95"][1])
+    # After the fact: the same recovery counts without the price scripts, which are nearly half of all diverted innocents.
+    for n in ("E5", "E6"):
+        kinds = a[n]["by_innocent_kind"]
+        d, ok = (sum(w[f] for k, w in kinds.items() if k != "price_script") for f in ("diverted", "recovered"))
+        num[f"{n}.people.diverted"], num[f"{n}.people.recovered"], num[f"{n}.people.rate"] = d, ok, pct(ok / d)
+    num["scripts.share"] = pct(a["E6"]["by_innocent_kind"]["price_script"]["diverted"] / a["E6"]["innocents_diverted"], 0)
+    b, k = json.load(open("experiments/configs/frozen.json"))["params"]["likelihood"]["behaviour"]["task_many"]
+    num["lik.task_many"] = f"{k / b:.1f}"
     verdict = lambda b: "supported" if b else "not supported"
     for k in ("H1", "H2", "H3"):
         num[k] = verdict(h[k]["supported"])

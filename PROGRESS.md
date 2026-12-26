@@ -39,9 +39,14 @@
   500 by the looser one. Second hostile review done, four problems fixed. Whole suite: `108 passed in 19.29s`.
 - **G9 passed.** `paper/paper.pdf`, 4 pages, built with `make paper`. The build stops if the text uses a number that no
   results file provides.
+- **Review pass after G9.** The 1998 paper was read in full and supports the claim. Related work on step-up checks added,
+  references completed, four weak explanations fixed (`docs/REVIEW.md`, D-17). No result, setting or guarded file changed.
+  The paper is now 5 pages.
 
 **Next**
-- The owner reads the paper and adds author names. Exact next command: `make paper`.
+- The owner supplies authors, affiliations, venue, the 2006 article and the senior's comments. None had arrived on 26 Dec.
+- Decide on the open points in `docs/REVIEW.md`. Those that need new experiments wait for approval.
+- Exact next command: `make paper`.
 
 **Blocked**
 - The novelty wording cannot be final until the 2006 DAIS journal paper is read (doi:10.1016/j.jnca.2005.03.001).
@@ -50,5 +55,4 @@
 - The tag `params-frozen` exists only where it is recreated (D-12).
 
 **Assumptions**
-- The 1998 paper is described from its abstract and from the later papers that cite it.
 - PoC checks used stand-ins for the missing operator, spinner and backend, without a cluster.

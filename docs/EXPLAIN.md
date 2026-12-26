@@ -1,5 +1,7 @@
 # The system in simple words
 
+(Newest notes are at the end, under "After the review".)
+
 Think of the protected website as a shop.
 
 ## G1: the front door
@@ -141,3 +143,20 @@ no results file provides: the build stops. `make rerun` repeats the whole simula
 Words you will meet in it: **recovery** is the share of wrongly diverted people who get back, **wrongful release** is the
 share of attackers let out, and an **upper 95% bound** is the worst rate that still fits what we saw. Zero out of 500
 does not prove zero. It means the true rate is very likely below 0.6%.
+
+
+## After the review
+
+We read our own paper the way a strict reviewer would. Four things changed, and no result did.
+
+- **We read the 1998 paper that started this idea.** It says a guard decides who is innocent. It does not say how, and
+  it tests nothing. That is still the gap we study. One 2006 paper is still missing, so we still say "provisional".
+- **"Show me your ID when something looks odd" already has a name:** risk-based authentication. Big websites do it at
+  login. We now cite that work, because it is the simple rival that our lawyer failed to beat.
+- **Why watching behaviour did not help.** Thieves who know the rules behave perfectly. Honest people have odd habits,
+  and those habits are what got them moved in the first place. So "behaves nicely" was a sign of a thief.
+- **A zero that meant nothing.** One table showed account thieves never succeeding, even with no defence. That was only
+  because our scripted thief waits for release before stealing. The paper now says so.
+
+Also, nearly half of the honest visitors who were moved were price-checking scripts. Scripts often cannot type a code,
+so they pull the recovery rate down. The paper now shows the rate without them too.
