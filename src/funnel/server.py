@@ -8,10 +8,10 @@ import asyncio, json, os, time
 from collections import Counter
 from aiohttp import web, ClientSession, ClientTimeout, ClientError
 from src.common.auth import sign, verify
-from src.common.config import Params
 from src.common.ledger import Ledger
 from src.common.web import Req, Resp, to_dict
 from src.funnel.control import signed_post
+from src.funnel.settings import from_env
 from src.funnel.replica import export, load
 from src.gateway.gate import Gate
 
@@ -150,14 +150,7 @@ def make_funnel(key, upstreams, params, ledger=None, active=True, epoch=1, peer=
 
 async def run():
     from app.server import key_from_env
-    env, p = os.environ, os.environ.get("MTD_PARAMS")
-    if p:
-        d = json.load(open(p))
-        params = Params(**d["params"]) if "params" in d else Params(**d)
-        for k, v in {"arm": env.get("MTD_ARM", "E6"), **(d.get("arms", {}).get(env.get("MTD_ARM", "E6"), {}).get("settings", {}))}.items():
-            setattr(params, k, v)
-    else:
-        params = Params()
+    env, params = os.environ, from_env()
     pub, ctl = int(env.get("PORT", 8000)), int(env.get("CONTROL_PORT", 8100))
     app = make_funnel(key_from_env(), {"prod": env.get("APP_URL"), "decoy": env["DECOY_URL"], "lawyer": env["LAWYER_URL"]}, params,
                       Ledger(env.get("MTD_LEDGER")), env.get("ACTIVE", "0") == "1", int(env.get("EPOCH", 0)), env.get("PEER_URL"), public_port=pub)

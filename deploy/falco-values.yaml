@@ -20,7 +20,7 @@ customRules:
       items: [python, python3, python3.12]
     - rule: Unexpected program in an MTD pod
       desc: Workload pods run Python and nothing else.
-      condition: evt.type in (execve, execveat) and evt.dir=< and k8s.ns.name = mtd and not proc.name in (mtd_programs) and not proc.name startswith runc
+      condition: evt.type in (execve, execveat) and k8s.ns.name = mtd and not proc.name in (mtd_programs) and not proc.name startswith runc
       output: "Unexpected program (pod=%k8s.pod.name command=%proc.cmdline)"
       priority: CRITICAL
       tags: [mtd]

@@ -394,3 +394,15 @@ async def test_commander_service_starts_heals_and_fails_over(serve):
         async with c.post(cu + "/falco/t0k", json={"rule": "shell", "output_fields": {"k8s.pod.name": bad}}) as r:
             assert r.status == 200
     assert (await state())[1]["active"] != bad and bad not in drv.r and await page(ub) == 200
+
+
+def test_servers_load_the_same_frozen_settings_as_the_experiment():
+    from sim.experiment import plans
+    from src.common.config import Params
+    from src.funnel.settings import from_env
+    base, p = plans()
+    for arm, upd in p["main"].items():
+        got = from_env({"MTD_PARAMS": "experiments/configs/frozen.json", "MTD_ARM": arm}).to_dict()
+        want = Params(**{**base.to_dict(), **upd}).to_dict()
+        assert {k: v for k, v in got.items() if k != "arm"} == {k: v for k, v in want.items() if k != "arm"}
+        assert arm == "E0" or got["arm"] == want["arm"]

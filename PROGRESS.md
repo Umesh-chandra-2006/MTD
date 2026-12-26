@@ -15,12 +15,15 @@
   On tuning data, innocent recovery is 0.655 for the lawyer (E6) and 0.687 for the step-up alone (E5), and both ask
   every diverted innocent user for a code. E3 and E4 cannot meet the 2% limit at any setting tried.
   The frozen E6 and E6-strict are the same setting.
+- **G5 passed.** Failover keeps logins and diversions and shuts out the old funnel. 20 rotations at once never exceed the
+  cap of 3. Five rotations under load broke no request.
+  `.venv/bin/pytest -q tests/test_g5.py`: all pass (whole suite: `101 passed`).
 
 **Next**
-- G5: operator, commander, spinner, rotator, investigator, central.
+- G6: the same system on a kind cluster in GitHub Actions.
 
 **Blocked**
-- Nothing blocks G5.
+- Nothing blocks G6.
 - The novelty wording cannot be final until the 2006 DAIS journal paper is read.
 - The repository is public, but CLAUDE.md and D3 say private. Only the owner should change this.
 

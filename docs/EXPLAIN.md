@@ -77,3 +77,16 @@ from a mistake that made the ID check fail on shared computers. We fixed it, and
 
 The attacker who opens a real account (`T4r`) passes any ID check. No rule here stops that attacker from being released.
 An ID check proves who you are, not that you mean well.
+
+## G5: the parts that keep it running and moving
+
+- **Operator**: watches for a sign of life from each part and reports when one goes silent. It never decides.
+- **Commander**: decides what to do. It keeps at most three app instances and checks that limit before starting one.
+- **Spinner**: starts and stops instances from a short approved list.
+- **Rotator**: says when to move. The shop front gets a new address and port at random times, so a map drawn by an
+  attacker goes out of date. The old one first finishes its work.
+- **Two funnels**: one works, one waits with a copy of the notes. If the first dies, the second takes over with a higher
+  number. Everyone ignores the lower number, so an old funnel that wakes up cannot cause harm.
+- **Investigator**: reads the log after an incident and says breach, crash or "not sure".
+- **Central**: gives the commander a pass that expires, and holds new rules until a person approves them. If Central is
+  down, the shop stays open and nothing new is accepted.

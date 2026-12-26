@@ -1,0 +1,61 @@
+name: cluster
+# Attack traffic stays inside a kind cluster that this job creates and throws away.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["deploy/**", ".github/workflows/cluster.yml"]
+permissions:
+  contents: read
+jobs:
+  cluster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        repeat: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install kind, helm and cilium
+        run: |
+          curl -fsSLo kind https://kind.sigs.k8s.io/dl/v0.30.0/kind-linux-amd64
+          sudo install kind /usr/local/bin/kind
+          kind version && helm version --short && kubectl version --client
+      - name: Start the cluster
+        run: |
+          kind create cluster --name mtd --config deploy/kind.yaml
+          helm repo add cilium https://helm.cilium.io/
+          helm install cilium cilium/cilium --version 1.18.2 -n kube-system \
+            --set kubeProxyReplacement=true --set k8sServiceHost=mtd-control-plane --set k8sServicePort=6443 \
+            --set operator.replicas=1 --set ipam.mode=kubernetes --set hubble.enabled=false
+          kubectl -n kube-system rollout status ds/cilium --timeout=300s
+          kubectl wait --for=condition=Ready nodes --all --timeout=180s
+          kubectl -n kube-system rollout status deploy/coredns --timeout=180s
+      - name: Build and load the image
+        run: |
+          docker build -q -t mtd:ci -f deploy/Dockerfile .
+          kind load docker-image mtd:ci --name mtd
+      - name: Falco
+        run: |
+          kubectl create ns mtd
+          FALCO_TOKEN=$(openssl rand -hex 16)
+          echo "::add-mask::$FALCO_TOKEN"
+          kubectl -n mtd create secret generic mtd --from-literal=key=$(openssl rand -hex 24) --from-literal=falco=$FALCO_TOKEN
+          helm repo add falcosecurity https://falcosecurity.github.io/charts
+          helm install falco falcosecurity/falco -n falco --create-namespace -f deploy/falco-values.yaml \
+            --set falco.http_output.url=http://commander.mtd:8005/falco/$FALCO_TOKEN
+          kubectl -n falco rollout status ds/falco --timeout=240s || { kubectl -n falco describe pods; kubectl -n falco logs ds/falco --all-containers --tail=50; exit 1; }
+      - name: Run the scripted attack, the recovery and the measurements
+        run: python3 deploy/cluster/run.py results-${{ matrix.repeat }}.json
+      - name: Show what happened if it failed
+        if: failure()
+        run: |
+          kubectl get pods -A -o wide
+          for d in funnel-a funnel-b commander store lawyer operator-funnel tripwire central decoy; do echo "== $d"; kubectl -n mtd logs deploy/$d --tail=40 || true; done
+          kubectl -n falco logs ds/falco --tail=30 || true
+          kubectl -n mtd get events --sort-by=.lastTimestamp | tail -30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cluster-${{ matrix.repeat }}
+          path: results-*.json
