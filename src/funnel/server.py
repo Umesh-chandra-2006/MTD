@@ -17,6 +17,7 @@ from src.gateway.gate import Gate
 
 MAX_BODY = 64 * 1024
 INTERNAL = ("/_control/", "/_health")
+KEY_NAMES = ("session", "prod", "decoy", "lawyer", "control", "tripwire")
 
 
 async def read_request(r: web.Request) -> Req:
@@ -32,11 +33,13 @@ async def read_request(r: web.Request) -> Req:
     return Req(r.method, r.path, dict(r.query), dict(r.headers), body, dict(r.cookies), r.remote or "")
 
 
-def make_funnel(key, upstreams, params, ledger=None, active=True, epoch=1, peer=None, public_port=None, sync_every=0.5):
-    """`public_port`: when set, control and health paths are not available on that port."""
+def make_funnel(key, upstreams, params, ledger=None, active=True, epoch=1, peer=None, public_port=None, sync_every=0.5, keep_events=50_000):
+    """`key` is one key, or a dict with one key per neighbour, so that a key stolen from one part opens nothing else.
+    `public_port`: when set, control and health paths are not available on that port."""
+    keys = key if isinstance(key, dict) else dict.fromkeys(KEY_NAMES, key)
     app = web.Application(client_max_size=64 * 1024 * 1024 if peer or not active else MAX_BODY)
-    app["gate"] = gate = Gate(params, key, ledger or Ledger(), time.time)
-    app["up"], app["active"], app["epoch"], app["busy"], app["nonces"], app["http"] = upstreams, active, epoch, Counter(), {}, None
+    app["gate"] = gate = Gate(params, keys["session"], ledger or Ledger(), time.time)
+    app["up"], app["active"], app["epoch"], app["busy"], app["nonces"], app["http"], app["dropped"] = upstreams, active, epoch, Counter(), {}, None, 0
     down = lambda: web.Response(status=503, text="not active")
 
     async def call(target, q: Req) -> Resp:
@@ -45,7 +48,7 @@ def make_funnel(key, upstreams, params, ledger=None, active=True, epoch=1, peer=
             return Resp(502, "upstream missing", "text/plain")
         app["busy"][url] += 1
         try:
-            async with app["http"].post(url + path, data=raw, headers={"X-Internal-Auth": sign(key, "POST", path, raw, time.time())}) as r:
+            async with app["http"].post(url + path, data=raw, headers={"X-Internal-Auth": sign(keys[target], "POST", path, raw, time.time())}) as r:
                 if r.status == 409:
                     app["active"] = False                       # someone newer is in charge
                     return Resp(503, "not active", "text/plain")
@@ -58,9 +61,10 @@ def make_funnel(key, upstreams, params, ledger=None, active=True, epoch=1, peer=
             app["busy"][url] -= 1
 
     async def push(sessions=None):
+        """Returns True if the passive funnel took it."""
         if peer and app["active"]:
             try:
-                await signed_post(app["http"], key, peer + "/_control/sync", {"epoch": app["epoch"], "state": export(gate, sessions)})
+                return 200 == (await signed_post(app["http"], keys["control"], peer + "/_control/sync", {"epoch": app["epoch"], "state": export(gate, sessions)}))[0]
             except (ClientError, TimeoutError, OSError):
                 pass                                            # the passive one is away. The operator reports that.
 
@@ -70,10 +74,12 @@ def make_funnel(key, upstreams, params, ledger=None, active=True, epoch=1, peer=
             return await control(r)
         if not app["active"]:
             return down()
-        if (r.content_length or 0) > MAX_BODY:
+        size, r._client_max_size = r.content_length or 0, MAX_BODY       # also holds for a body that hides its length
+        if size > MAX_BODY:
             return web.Response(status=413)
-        seen = len(gate.ledger.events)
-        gen, ans = gate.handle(await read_request(r)), None
+        req = await read_request(r)
+        seen = app["dropped"] + len(gate.ledger.events)
+        gen, ans = gate.handle(req), None
         while True:
             try:
                 target, q = gen.send(ans)
@@ -85,7 +91,11 @@ def make_funnel(key, upstreams, params, ledger=None, active=True, epoch=1, peer=
             return down()
         # Decisions and new cookies reach the passive funnel before the client hears of them, so a failover cannot
         # hand a diverted session back to production.
-        ids = {e.get("session") for e in gate.ledger.events[seen:]}
+        ids = {e.get("session") for e in gate.ledger.events[max(0, seen - app["dropped"]):]}
+        if len(gate.ledger.events) > keep_events:                   # the file keeps everything, memory does not
+            n = len(gate.ledger.events) - keep_events // 2
+            del gate.ledger.events[:n]
+            app["dropped"] += n
         s = gate.lookup(resp.set_cookies.get("sid"))[0]
         touched = {x.id: x for x in [s, *(gate.sessions.get(i) for i in ids), *(k for k in gate.keyless.values() if ids and k.id in ids)] if x}
         if touched and peer:
@@ -101,7 +111,8 @@ def make_funnel(key, upstreams, params, ledger=None, active=True, epoch=1, peer=
         if r.path == "/_health/active":
             return web.Response(text="active") if app["active"] else down()
         raw, now = await r.read(), time.time()
-        if r.method != "POST" or not verify(key, "POST", r.path, raw, r.headers.get("X-Internal-Auth"), now):
+        k = keys["tripwire" if r.path == "/_control/tripwire" else "control"]
+        if r.method != "POST" or not verify(k, "POST", r.path, raw, r.headers.get("X-Internal-Auth"), now):
             return web.Response(status=403)
         d = json.loads(raw)
         app["nonces"] = {n: t for n, t in app["nonces"].items() if t > now - 60}
@@ -135,9 +146,14 @@ def make_funnel(key, upstreams, params, ledger=None, active=True, epoch=1, peer=
         app["http"] = ClientSession(timeout=ClientTimeout(total=10))
 
         async def loop():
+            whole, last, n = True, 0.0, 0
             while True:
                 await asyncio.sleep(sync_every)
-                await push()
+                now, n = time.time(), n + 1
+                # Only what changed, so that a flood of sessions cannot keep the funnel busy copying. The whole state goes
+                # over when the passive funnel was away, and every now and then.
+                took = await push(None if whole or n % 120 == 0 else [s for s in [*gate.sessions.values(), *gate.keyless.values()] if s.last >= last])
+                whole, last = not took, now - 1 if took else last
         t = asyncio.create_task(loop()) if peer else None
         yield
         if t:
@@ -152,7 +168,7 @@ async def run():
     from app.server import key_from_env
     env, params = os.environ, from_env()
     pub, ctl = int(env.get("PORT", 8000)), int(env.get("CONTROL_PORT", 8100))
-    app = make_funnel(key_from_env(), {"prod": env.get("APP_URL"), "decoy": env["DECOY_URL"], "lawyer": env["LAWYER_URL"]}, params,
+    app = make_funnel({n: key_from_env(f"KEY_{n.upper()}") for n in KEY_NAMES}, {"prod": env.get("APP_URL"), "decoy": env["DECOY_URL"], "lawyer": env["LAWYER_URL"]}, params,
                       Ledger(env.get("MTD_LEDGER")), env.get("ACTIVE", "0") == "1", int(env.get("EPOCH", 0)), env.get("PEER_URL"), public_port=pub)
     r = web.AppRunner(app)
     await r.setup()

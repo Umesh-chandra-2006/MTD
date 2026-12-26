@@ -43,6 +43,7 @@ def export(gate, sessions=None):
 
 
 def load(gate, data):
+    gate.make_room()
     for d in data["sessions"]:
         s = Session("", "", "", 0)
         s.__dict__.update(dec(d))

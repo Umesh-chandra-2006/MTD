@@ -36,10 +36,10 @@ def make_app(backend, key):
     return a
 
 
-def key_from_env():
-    k = os.environ.get("MTD_KEY", "").encode()
+def key_from_env(name="MTD_KEY"):
+    k = os.environ.get(name, "").encode()
     if len(k) < 32:
-        raise SystemExit("Set MTD_KEY to at least 32 characters")
+        raise SystemExit(f"Set {name} to at least 32 characters")
     return k
 
 

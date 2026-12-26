@@ -21,12 +21,13 @@ class RemoteCentral:
             return None
 
 
-def make_commander(key, driver, funnels, central_url, falco_token=None, period=0.0, cap=3, ledger=None, tick=2.0):
+def make_commander(key, driver, funnels, central_url, central_key=None, falco_token=None, period=0.0, cap=3, ledger=None, tick=2.0):
+    central_key = central_key or key
     a = web.Application()
 
     async def life(app):
         http = ClientSession(timeout=ClientTimeout(total=5))
-        c = app["c"] = Commander(Spinner(key, driver, time.time), RemoteCentral(http, key, central_url),
+        c = app["c"] = Commander(Spinner(central_key, driver, time.time), RemoteCentral(http, central_key, central_url),
                                  {n: FunnelClient(http, key, u) for n, u in funnels.items()}, time.time, ledger or Ledger(), cap=cap, health_tries=240, health_wait=.25)
 
         async def begin():
@@ -95,5 +96,5 @@ if __name__ == "__main__":
     from app.server import key_from_env
     from src.spinner.kube import KubeDriver
     e = os.environ
-    web.run_app(make_commander(key_from_env(), KubeDriver(), dict(x.split("=", 1) for x in e["FUNNELS"].split(",")), e["CENTRAL_URL"],
+    web.run_app(make_commander(key_from_env(), KubeDriver(), dict(x.split("=", 1) for x in e["FUNNELS"].split(",")), e["CENTRAL_URL"], key_from_env("KEY_CENTRAL"),
                                e.get("FALCO_TOKEN"), float(e.get("ROTATE_EVERY", 0)), int(e.get("CAP", 3)), Ledger(e.get("MTD_LEDGER"))), port=int(e.get("PORT", 8005)))

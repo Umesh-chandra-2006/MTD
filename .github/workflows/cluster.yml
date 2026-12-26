@@ -40,7 +40,8 @@ jobs:
           kubectl create ns mtd
           FALCO_TOKEN=$(openssl rand -hex 16)
           echo "::add-mask::$FALCO_TOKEN"
-          kubectl -n mtd create secret generic mtd --from-literal=key=$(openssl rand -hex 24) --from-literal=falco=$FALCO_TOKEN
+          kubectl -n mtd create secret generic mtd --from-literal=falco=$FALCO_TOKEN \
+            $(for k in session prod decoy lawyer control tripwire central; do echo --from-literal=$k=$(openssl rand -hex 24); done)
           helm repo add falcosecurity https://falcosecurity.github.io/charts
           helm install falco falcosecurity/falco -n falco --create-namespace -f deploy/falco-values.yaml \
             --set falco.http_output.url=http://commander.mtd:8005/falco/$FALCO_TOKEN

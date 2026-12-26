@@ -6,11 +6,14 @@ import json, sys
 
 NS, IMAGE = "mtd", "mtd:ci"
 SAFE = {"allowPrivilegeEscalation": False, "readOnlyRootFilesystem": True, "capabilities": {"drop": ["ALL"]}}
-KEY = {"name": "MTD_KEY", "valueFrom": {"secretKeyRef": {"name": "mtd", "key": "key"}}}
 
 
-def component(name, module, ports, env=(), probe=None, sa=None, labels=None):
-    env = [KEY, {"name": "PORT", "value": str(ports[0])}] + [{"name": k, "value": v} if isinstance(v, str) else {"name": k, **v} for k, v in dict(env).items()]
+def secret(key):
+    return {"valueFrom": {"secretKeyRef": {"name": "mtd", "key": key}}}
+
+
+def component(name, module, ports, env=(), key=None, probe=None, sa=None, labels=None):
+    env = ([{"name": "MTD_KEY", **secret(key)}] if key else []) + [{"name": "PORT", "value": str(ports[0])}] + [{"name": k, "value": v} if isinstance(v, str) else {"name": k, **v} for k, v in dict(env).items()]
     c = {"name": name, "image": IMAGE, "imagePullPolicy": "Never", "command": ["python", "-m", module], "env": env, "ports": [{"containerPort": p} for p in ports],
          "securityContext": SAFE, "volumeMounts": [{"name": "log", "mountPath": "/log"}]}
     if probe:
@@ -44,22 +47,23 @@ def egress(name, target, to):
 
 
 def everything(arm="E6", rotate_every="0"):
-    fun = {"DECOY_URL": "http://decoy:8002", "LAWYER_URL": "http://lawyer:8003", "MTD_PARAMS": "experiments/configs/frozen.json", "MTD_ARM": arm, "MTD_LEDGER": "/log/events.jsonl", "CONTROL_PORT": "8100"}
+    fun = {"DECOY_URL": "http://decoy:8002", "LAWYER_URL": "http://lawyer:8003", "MTD_PARAMS": "experiments/configs/frozen.json", "MTD_ARM": arm, "MTD_LEDGER": "/log/events.jsonl", "CONTROL_PORT": "8100",
+           **{f"KEY_{n.upper()}": secret(n) for n in ("session", "prod", "decoy", "lawyer", "control", "tripwire")}}
     out = [{"apiVersion": "v1", "kind": "ServiceAccount", "metadata": {"name": "spinner", "namespace": NS}},
            {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "Role", "metadata": {"name": "spinner", "namespace": NS},
             "rules": [{"apiGroups": [""], "resources": ["pods", "services"], "verbs": ["create", "delete"]}]},
            {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "RoleBinding", "metadata": {"name": "spinner", "namespace": NS},
             "roleRef": {"apiGroup": "rbac.authorization.k8s.io", "kind": "Role", "name": "spinner"}, "subjects": [{"kind": "ServiceAccount", "name": "spinner", "namespace": NS}]}]
-    out += component("store", "app.server", [8001], probe=("/_health", 8001))
-    out += component("decoy", "src.decoy.server", [8002], probe=("/_health", 8002))
-    out += component("lawyer", "src.lawyer.server", [8003], {"MTD_PARAMS": "experiments/configs/frozen.json", "MTD_ARM": arm}, probe=("/_health", 8003))
-    out += component("central", "src.central.server", [8004], probe=("/_health", 8004))
+    out += component("store", "app.server", [8001], key="prod", probe=("/_health", 8001))
+    out += component("decoy", "src.decoy.server", [8002], key="decoy", probe=("/_health", 8002))
+    out += component("lawyer", "src.lawyer.server", [8003], {"MTD_PARAMS": "experiments/configs/frozen.json", "MTD_ARM": arm}, key="lawyer", probe=("/_health", 8003))
+    out += component("central", "src.central.server", [8004], key="central", probe=("/_health", 8004))
     for a, b in (("a", "b"), ("b", "a")):
         out += component(f"funnel-{a}", "src.funnel.server", [8000, 8100], {**fun, "PEER_URL": f"http://funnel-{b}:8100"}, probe=("/_health/active", 8100), labels={"tier": "funnel"})
     out += component("commander", "src.commander.server", [8005], {"FUNNELS": "funnel-a=http://funnel-a:8100,funnel-b=http://funnel-b:8100", "CENTRAL_URL": "http://central:8004", "ROTATE_EVERY": rotate_every,
-                                                                 "MTD_LEDGER": "/log/events.jsonl", "FALCO_TOKEN": {"valueFrom": {"secretKeyRef": {"name": "mtd", "key": "falco"}}}}, probe=("/_health", 8005), sa="spinner")
-    out += component("operator-funnel", "src.operator.server", [8006], {"LAYER": "funnel", "COMMANDER_URL": "http://commander:8005", "WATCH": "funnel-a=http://funnel-a:8100,funnel-b=http://funnel-b:8100"})
-    out += component("tripwire", "src.decoy.tripwire", [2222], {"FUNNELS": "http://funnel-a:8100,http://funnel-b:8100"})
+                                                                 "MTD_LEDGER": "/log/events.jsonl", "FALCO_TOKEN": secret("falco"), "KEY_CENTRAL": secret("central")}, key="control", probe=("/_health", 8005), sa="spinner")
+    out += component("operator-funnel", "src.operator.server", [8006], {"LAYER": "funnel", "COMMANDER_URL": "http://commander:8005", "WATCH": "funnel-a=http://funnel-a:8100,funnel-b=http://funnel-b:8100"}, key="control")
+    out += component("tripwire", "src.decoy.tripwire", [2222], {"FUNNELS": "http://funnel-a:8100,http://funnel-b:8100"}, key="tripwire")
     # The public door leads to whichever funnel is active.
     out.append({"apiVersion": "v1", "kind": "Service", "metadata": {"name": "shop", "namespace": NS}, "spec": {"selector": {"tier": "funnel"}, "ports": [{"port": 80, "targetPort": 8000}]}})
 

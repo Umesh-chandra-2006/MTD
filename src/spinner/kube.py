@@ -25,7 +25,7 @@ class KubeDriver:
                         "securityContext": {"runAsNonRoot": True, "runAsUser": 10001, "seccompProfile": {"type": "RuntimeDefault"}},
                         "containers": [{"name": "app", "image": self.image, "imagePullPolicy": "Never", "command": ["python", "-m", "app.front"],
                                         "env": [{"name": "PORT", "value": str(port)}, {"name": "STORE_URL", "value": "http://store:8001"},
-                                                {"name": "MTD_KEY", "valueFrom": {"secretKeyRef": {"name": "mtd", "key": "key"}}}],
+                                                {"name": "MTD_KEY", "valueFrom": {"secretKeyRef": {"name": "mtd", "key": "prod"}}}],
                                         "ports": [{"containerPort": port}],
                                         "readinessProbe": {"httpGet": {"path": "/_health", "port": port}, "periodSeconds": 1},
                                         "securityContext": {"allowPrivilegeEscalation": False, "readOnlyRootFilesystem": True, "capabilities": {"drop": ["ALL"]}}}]}}
