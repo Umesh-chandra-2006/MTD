@@ -59,3 +59,21 @@ and a demo shop whose weak spot used the scorer's own pattern, which would have 
 
 Known and accepted: a thief who has the right password can use up the owner's code attempts for five minutes. The
 alternative is unlimited guessing.
+
+## G4: practice traffic, tuning and freezing
+
+- **Simulated visitors** (`traffic/`): scripted customers, some with odd but honest habits such as old bookmarks, shared
+  computers or a price-checking script, and scripted attackers.
+- **Two separate sets.** We choose all settings on the *tuning* set. The *test* set has different visitors, written
+  separately, and is opened only after the settings are locked. This is like not seeing the exam before you sit it.
+- **Freezing**: a git tag, `params-frozen`, marks the locked version. The experiment program refuses to run if the
+  important code or settings differ from that tag.
+- **The analysis was written before the results**, so we could not bend it to fit them.
+- **Two versions of the lawyer.** `E6` may release a few attackers, within the 2% limit. `E6-strict` released none on
+  tuning data. The plain ID check (`E5`) releases none either, so only `E6-strict` can be compared with it fairly.
+
+A bug found here is a good lesson. At first the lawyer looked far better than the ID check, but part of that gap came
+from a mistake that made the ID check fail on shared computers. We fixed it, and the gap shrank.
+
+The attacker who opens a real account (`T4r`) passes any ID check. No rule here stops that attacker from being released.
+An ID check proves who you are, not that you mean well.

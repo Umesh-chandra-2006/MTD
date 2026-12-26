@@ -297,3 +297,29 @@ async def test_end_to_end_over_real_http(http_stack):
         assert (await get("/"))[0] == 401
         await c.post(http_stack.url + "/verify", json={"code": u.code})
         assert u.address in (await get("/account"))[1] and u.nickname == "back-again"
+
+
+@pytest.mark.parametrize("arm", ["E5", "E6"])
+def test_step_up_with_full_credentials_wins_over_whoever_is_logged_in(arm):
+    """Shared computer: a relative is logged in, and the person proves who they are."""
+    s = new_stack(params_update={"arm": arm, "ceiling": 0})
+    b = diverted(s, "user009")
+    b.get("/", dt=1)
+    u = s.app.users["user001"]
+    b.do("POST", "/verify", {"user": u.name, "password": u.password, "code": u.code}, dt=5)
+    assert b.session().user == "user001"
+
+
+def test_a_bad_sign_never_counts_in_favour_of_release():
+    """Tuning data can suggest that one payload is typical of customers. An attacker would then send exactly one."""
+    import copy
+    p = Params()
+    p.likelihood = copy.deepcopy(p.likelihood)
+    for g, cats in {"behaviour": ("odd", "odd_many", "probe", "probe_many"), "bait": ("yes",), "identity": ("fails", "many"), "stepup": ("fail",)}.items():
+        for c in cats:
+            p.likelihood[g][c] = [.9, .01]
+    base = {"task": 0, "odd": 0, "probe": 0, "bait": 0, "identity": "none", "stepup": "none"}
+    for bad in ({"probe": 1}, {"probe": 9}, {"odd": 1}, {"odd": 9}, {"bait": 1}, {"identity": "fails"}, {"identity": "many"}, {"stepup": "fail"}):
+        e = Lawyer(p).evidence({**base, **bad})
+        g = "behaviour" if {"probe", "odd"} & set(bad) else next(iter(bad))
+        assert e[g] <= 0, bad

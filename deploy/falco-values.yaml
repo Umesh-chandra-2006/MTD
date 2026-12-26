@@ -1,0 +1,26 @@
+# Falco watches the kernel of the kind nodes for behaviour that a workload pod must never show (B4).
+driver:
+  kind: modern_ebpf
+tty: true
+falcoctl:
+  artifact:
+    install: {enabled: false}
+    follow: {enabled: false}
+collectors:
+  containerd: {enabled: true}
+falco:
+  json_output: true
+  http_output:
+    enabled: true
+    url: ""          # set on the command line, because it holds a token
+  rules_files: [/etc/falco/rules.d]
+customRules:
+  mtd.yaml: |-
+    - list: mtd_programs
+      items: [python, python3, python3.12]
+    - rule: Unexpected program in an MTD pod
+      desc: Workload pods run Python and nothing else.
+      condition: evt.type in (execve, execveat) and evt.dir=< and k8s.ns.name = mtd and not proc.name in (mtd_programs) and not proc.name startswith runc
+      output: "Unexpected program (pod=%k8s.pod.name command=%proc.cmdline)"
+      priority: CRITICAL
+      tags: [mtd]

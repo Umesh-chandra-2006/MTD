@@ -87,7 +87,7 @@ class Seeker(Bad):
         for _ in range(self.rounds):
             yield from self.attack()
             t0 = self.s.clock.t
-            while self.s.clock.t - t0 < 90:
+            while self.s.clock.t - t0 < self.patience():
                 if self.state() in ("PROBATION", "CLEARED"):
                     yield self.r.uniform(1, 20)
                     yield from self.cash_in()

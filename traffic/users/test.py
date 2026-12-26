@@ -12,6 +12,7 @@ class Person(Actor):
     kind = "shopper"
     account, device, finish = 0.8, 0.65, 0.8
     gap = (2, 11)
+    often = (1, 3)                      # how many times per visit the odd habit shows
 
     def setup(self):
         r = self.r
@@ -73,12 +74,14 @@ class Person(Actor):
         if self.user and self.r.random() < .75:
             self.login(self.user)
             yield self.wait()
+        left = self.r.randint(*self.often)
         while True:
             yield from self.goal()
             yield self.wait()
             if self.blocked():
                 yield from self.respond()
-            elif self.r.random() < .5:
+            elif left and self.r.random() < .5:
+                left -= 1
                 yield from self.habit()
             yield self.wait()
 
@@ -104,6 +107,7 @@ class MobileRoamer(Person):
 class PriceBot(Person):
     """A customer's own script that checks prices."""
     kind, account, device, finish, gap = "price_script", 1.0, 0.6, 0.4, (.5, 2)
+    often = (8, 15)
 
     def setup(self):
         self.ua = "curl/8.15"

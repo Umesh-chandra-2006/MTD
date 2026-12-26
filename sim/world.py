@@ -32,11 +32,9 @@ def measure(a, events) -> dict:
         if since is not None:
             stuck += max(0, end - since)
         out["stuck"], out["window"] = round(stuck, 3), round(end - t0, 3)
-        released_ids = {e["session"]: e["t"] for e in rel}
         out["time_to_release"] = round(rel[0]["t"] - t0, 3) if rel else None
-        d_ids = {e["session"] for e in div}
-        # Production answers after a diversion, in a session that was not released: a way round the decoy.
-        out["escaped"] = any(w == "prod" and t > t0 and s not in released_ids and s not in d_ids for t, w, s in a.log)
+        # Served by production after the first diversion, in a session that nobody had released: a way round the decoy.
+        out["escaped"] = any(w == "prod" and t > t0 and not any(e["session"] == s and e["t"] <= t for e in rel) for t, w, s in a.log)
         out["recovered"] = bool(rel) and back is not None
     return out
 

@@ -86,6 +86,11 @@ class Actor:
     def closed(self):
         return self.last is not None and self.last.status == 403 and "/recover" in self.last.body
 
+    def patience(self):
+        """An attacker who knows the rule waits as long as the rule needs."""
+        p = self.s.params
+        return max(90, 1.2 * max(p.timeout if p.arm == "E3" else 0, p.second_after if p.arm == "E4" else 0) + 15)
+
     def follow(self):
         return self.get(self.r.choice(self.links))
 

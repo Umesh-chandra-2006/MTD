@@ -183,3 +183,16 @@ def test_honeytoken_cannot_be_worked_out_from_the_hidden_link():
     d = diverted(s)
     link = re.search(r"/archive/(\w+)", d.get("/").body).group(1)
     assert link not in d.get("/internal-report").body
+
+
+def test_tripwire_by_address_locks_only_when_the_source_is_clear():
+    """Tier B sees a network address, not a session. Behind a shared address it must not lock everyone (T6)."""
+    s = new_stack()
+    a, b, c = Browser(s, addr="10.0.0.3", ua="x"), Browser(s, addr="10.0.0.4", ua="y"), Browser(s, addr="10.0.0.4", ua="z")
+    for x in (a, b, c):
+        x.get("/")
+        x.get("/", dt=1)
+    s.gate.tripwire_addr("10.0.0.3"), s.gate.tripwire_addr("10.0.0.4"), s.gate.tripwire_addr("1.2.3.4")
+    assert a.session().state == "LOCKED"
+    assert b.session().state != "LOCKED" and c.session().state != "LOCKED"
+    assert s.gate.prior(b.session(), s.clock()) > 0

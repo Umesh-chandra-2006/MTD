@@ -37,3 +37,17 @@ async def http_stack():
     yield h
     for r in (rf, rl, rd, ra):
         await r.cleanup()
+
+
+@pytest_asyncio.fixture
+async def serve():
+    """Starts servers on free loopback ports and stops them after the test."""
+    rs = []
+
+    async def start(app):
+        r, url = await _serve(app)
+        rs.append(r)
+        return r, url
+    yield start
+    for r in reversed(rs):
+        await r.cleanup()

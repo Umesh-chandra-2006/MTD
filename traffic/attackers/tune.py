@@ -94,7 +94,8 @@ class T4(Attacker):
     def run(self):
         for _ in range(self.tries):
             yield from self.trip()
-            for _ in range(60):
+            t0 = self.s.clock.t
+            while self.s.clock.t - t0 < self.patience():
                 st = self.state()
                 if st in ("PROBATION", "CLEARED"):
                     yield 2

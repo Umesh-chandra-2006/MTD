@@ -9,6 +9,7 @@ class User(Actor):
     kind = "normal"
     has_account, known = 0.85, 0.7          # chance of having an account, and of using a device seen before
     pace = 6.0
+    habits = 2                              # how many times per visit the odd habit shows at most
     completes = 0.85                        # chance of finishing a step-up instead of giving up
 
     def setup(self):
@@ -50,14 +51,15 @@ class User(Actor):
             yield self.think()
             self.login(self.user)
             yield self.think()
-        n = 0
+        n, left = 0, self.r.randint(1, self.habits)
         while True:
             if self.offered():
                 yield from self.answer_offer()
             elif self.closed():
                 yield 60
                 self.get("/")
-            elif n % 4 == 1:
+            elif n % 4 == 1 and left:
+                left -= 1
                 yield from self.quirk()
             else:
                 self.act()
@@ -98,6 +100,7 @@ class Vpn(User):
 
 class ApiClient(User):
     kind, has_account, known, pace, completes = "api_client", 1.0, 0.5, 0.8, 0.5
+    habits = 12                             # a script repeats itself
 
     def setup(self):
         self.ua = "python-requests/2.40"

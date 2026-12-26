@@ -11,7 +11,9 @@ The experiment arms E2 to E6 share this one entry point, so they differ only in 
 import json, math
 from app.rules import js
 
-GROUPS = ("behaviour", "bait", "identity", "stepup")
+# Signs of an attack. Whatever the tuning data suggests, these never count in favour of release.
+BAD_SIGNS = {("behaviour", "odd"), ("behaviour", "odd_many"), ("behaviour", "probe"), ("behaviour", "probe_many"), ("bait", "yes"),
+             ("identity", "fails"), ("identity", "many"), ("stepup", "fail")}
 
 
 def buckets(c) -> dict:
@@ -59,6 +61,8 @@ class Lawyer:
                 continue
             b, a = self.p.likelihood[g][cat]
             out[g] = math.log(b / a)
+            if (g, cat) in BAD_SIGNS:
+                out[g] = min(0.0, out[g])
         # Good behaviour and the absence of bait contact are both easy to fake, so they share one cap.
         soft = max(0, out.get("behaviour", 0)) + max(0, out.get("bait", 0))
         if soft > self.p.behaviour_cap:

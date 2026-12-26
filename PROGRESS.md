@@ -10,12 +10,17 @@
   `.venv/bin/pytest -q tests/test_g2.py`: `15 passed`
 - **G3 passed.** An innocent diverted session returns to production end to end, in process and over real HTTP.
   `.venv/bin/pytest -q`: `70 passed`. Hostile review done: eight problems found and fixed.
+- **G4 passed.** Test set untouched: `experiments/results/test-opened.log` does not exist at tag `params-frozen`.
+  Settings are in `experiments/configs/frozen.json`, all tuning output in `experiments/results/tuning.json`.
+  On tuning data, innocent recovery is 0.655 for the lawyer (E6) and 0.687 for the step-up alone (E5), and both ask
+  every diverted innocent user for a code. E3 and E4 cannot meet the 2% limit at any setting tried.
+  The frozen E6 and E6-strict are the same setting.
 
 **Next**
-- G4: traffic, simulation, tuning, then freeze and tag.
+- G5: operator, commander, spinner, rotator, investigator, central.
 
 **Blocked**
-- Nothing blocks G4.
+- Nothing blocks G5.
 - The novelty wording cannot be final until the 2006 DAIS journal paper is read.
 - The repository is public, but CLAUDE.md and D3 say private. Only the owner should change this.
 

@@ -140,6 +140,16 @@ class Gate:
             if s.group == group:
                 self.lock(s, "tripwire")
 
+    def tripwire_addr(self, addr):
+        """B2 when only the network address is known. If several kinds of client share it, nobody is locked: all of them
+        get raised suspicion instead."""
+        now = self.clock()
+        here = [s for s in [*self.sessions.values(), *self.keyless.values()] if s.addr == addr and now - s.last < self.p.memory]
+        groups = {s.group for s in here}
+        self.ledger.append("tripwire", now, addr_groups=len(groups))
+        for s in here:
+            self.lock(s, "tripwire") if len(groups) == 1 else self.raise_suspicion(s, now)
+
     def tag(self, s):
         return mac(self.key, "tag", s.id)[:24]
 
@@ -194,7 +204,7 @@ class Gate:
         if stale and not current and now - stale.epoch_t < 10:
             return Resp(409, "Please reload", "text/plain")     # a parallel request that crossed with a cookie change
         s, fresh = self.find(req, now)
-        s.last = now
+        s.last, s.addr = now, req.addr
         me = fresh or s
         resp = yield from self.route(s, me, req, now)
         self.note_links(me, resp)
@@ -399,7 +409,7 @@ class Gate:
         if d == "offer":
             if s.offer_t is None:
                 s.offer_t = now
-                self.ledger.append("offer", now, session=s.id, reasons=why)
+                self.ledger.append("offer", now, session=s.id, reasons=why, case=case)
             return OFFER()
         if d == "release" and not self.may_release(s, now):
             d, why = "deny", ["release limit reached"]
@@ -453,14 +463,16 @@ class Gate:
         return s.verified_t is not None and now - s.verified_t <= self.p.fresh
 
     def strong_check(self, s, me, req, now):
-        """Password (unless already logged in) and one-time code. Returns the account name or None."""
-        user = me.user or str(req.body.get("user", ""))
+        """One-time code, plus name and password unless already logged in. Full credentials win over whoever is logged in,
+        which matters on a shared computer. Returns the account name or None."""
+        full = bool(req.body.get("user") and req.body.get("password"))
+        user = str(req.body["user"]) if full or me.user is None and req.body.get("user") else me.user or ""
         keys = ((("code", user, s.group), self.p.login_max_pair), (("code", user), self.p.login_max_account))
         for k, limit in keys:
             q = self.fails.get(k, ())
             if sum(t > now - self.p.login_window for t in q) >= limit:
                 return None
-        if me.user is None:
+        if full or me.user is None:
             if self.login_blocked(user, s.group, now):
                 return None
             undo = self.count_attempt([k for k, _ in self.login_keys(user, s.group)], now)
